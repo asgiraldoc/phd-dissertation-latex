@@ -1,0 +1,45 @@
+% preamble/commands.tex
+% Project-specific helper commands.
+
+% ---- Front/main-matter switches (Temple pagination) ----
+% \TempleFrontMatter: lower-case Roman pagination, starting at i.
+% \TempleMainMatter:  Arabic pagination, starting at 1 on the first
+%                     page of Chapter 1 (Introduction).
+\newcommand{\TempleFrontMatter}{%
+  \pagenumbering{roman}%
+  \setcounter{page}{1}%
+}
+\newcommand{\TempleMainMatter}{%
+  \clearpage
+  \pagenumbering{arabic}%
+  \setcounter{page}{1}%
+}
+
+% ---- Italic species names (keeps Plasmodium and relatives consistent) ----
+\newcommand{\plas}{\textit{Plasmodium}}
+\newcommand{\spn}[1]{\textit{P.~#1}}          % e.g. \spn{vivax} -> P. vivax
+\newcommand{\spfull}[1]{\textit{Plasmodium #1}}
+\newcommand{\pvl}{\spn{vivax}-like}
+\newcommand{\pfcl}{Laverania}
+
+% ---- Placeholder helpers (visible marker for content TO BE ADDED) ----
+\newcommand{\placeholder}[1]{\textbf{\color{red}[PLACEHOLDER: #1]}}
+
+% A box used as a figure stand-in when the image file isn't ready yet.
+\newcommand{\placeholderfigure}[1]{%
+  \fbox{\parbox[c][2.5in][c]{0.9\textwidth}{\centering\textbf{#1}}}%
+}
+
+% ---- Include-graphics-if-exists: prevents build breaks on missing figures ----
+\usepackage{ifthen}
+\newcommand{\figureIfExists}[3][width=\textwidth]{%
+  % #1 = graphicx options (default: width=\textwidth)
+  % #2 = path (relative to graphicspath entries)
+  % #3 = placeholder text if missing
+  \IfFileExists{#2}{\includegraphics[#1]{#2}}{\placeholderfigure{#3}}%
+}
+
+% ---- Short citation shortcuts (biblatex / natbib compatible) ----
+\let\citet\textcite
+\let\citep\parencite
+\usepackage[rightcaption]{sidecap} % El caption irá a la derecha

@@ -1,0 +1,63 @@
+% preamble/packages.tex
+% Non-font, non-geometry, non-bibliography support packages.
+
+% ---- Graphics and color ----
+\usepackage{graphicx}
+\graphicspath{%
+  {figures/}%
+  {figures/title/}%
+  {figures/ch01/}%
+  {figures/ch02/}%
+  {figures/ch03/}%
+  {figures/ch04/}%
+}
+\usepackage{xcolor}
+
+% ---- Tables ----
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{multirow}
+% \usepackage{graphicx}
+\usepackage[table,xcdraw]{xcolor}
+\definecolor{HeaderBlue}{HTML}{2C3E50} % Azul oscuro para cabecera
+\definecolor{RowOdd}{HTML}{F9F9F9}     % Gris casi blanco
+\definecolor{RowEven}{HTML}{FFFFFF}    % Blanco
+\definecolor{LossRed}{HTML}{F8CECC}    % Rojo suave para el "0"
+\definecolor{DiffOrange}{HTML}{FFF2CC} % Naranja suave para variaciones
+\definecolor{TotalGreen}{HTML}{D5E8D4} % Verde para el total
+
+% ---- Captions ----
+\usepackage[labelfont=bf,font=small,justification=justified,singlelinecheck=false]{caption}
+\usepackage{subcaption}
+
+% ---- Math and symbols ----
+\usepackage{amsmath}
+\ifPrismNeedsAmsSymbols
+  \usepackage{amssymb}
+\fi
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{siunitx}
+
+% ---- Lists and text ----
+\usepackage{enumitem}
+\setlist{nosep}
+\usepackage{csquotes}       % required with biblatex
+\usepackage{textcomp}
+
+% ---- Rotating floats (landscape tables/figures) ----
+\usepackage{pdflscape}
+\usepackage{rotating}
+
+% ---- Line numbers (optional, handy for review drafts) ----
+\usepackage{lineno}
+% \linenumbers            % <- uncomment during review
+
+% ---- Hyperlinks and cross references ----
+% Load hyperref late (near the end of the preamble) but other packages earlier.
+\usepackage[hidelinks,breaklinks=true,pdfusetitle]{hyperref}
+\usepackage[capitalise,nameinlink,noabbrev]{cleveref}
+
+\usepackage{twemojis}

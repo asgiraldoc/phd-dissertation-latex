@@ -1,0 +1,335 @@
+%==============================================================================
+% CHAPTER 1 — The genome of Plasmodium gonderi
+% Based on: Cepeda et al. (2024), Genome Biology and Evolution, 16(2).
+% Reorganized as a thesis chapter: methods excluded (see Chapter~\ref{ch:methods});
+% abstract follows the Genome Biology structured format.
+%==============================================================================
+
+\chapter{\MakeUppercase{The Evolution of Primate and Human Malaria Parasites}}
+\label{ch:gonderi}
+
+
+%------------------------------------------------------------------------------
+\section{Abstract}
+\label{sec:ch2:abstract}
+%------------------------------------------------------------------------------
+
+\paragraph{Background.}
+\plas\ species that cause malaria in humans are not monophyletic; each
+shares a most recent common ancestor with distinct \plas\ species found
+in non-human primates. \spfull{gonderi} is one of the \plas\ species that
+infects African Old-World monkeys (non-ape primates), and its phylogenetic
+position is critical for understanding the origins of human malaria parasites,
+particularly the \spn{vivax} lineage. Although a draft genome was previously
+available, its limited quality prevented chromosome-level assembly and reliable
+gene model estimations.
+
+\paragraph{Results.}
+This chapter presents a chromosome-level \emph{de novo} assembly of
+\spn{gonderi} (v2), representing a substantial improvement over the prior draft
+in terms of contiguity, coverage, and annotation completeness. Genome-wide
+analyses of codon usage and GC content reveal that \spn{gonderi} clusters with
+the African human parasites \spn{ovale}~\textit{sensu lato} and \spn{malariae},
+diverging from the higher-GC clade comprising \spn{vivax} and its Southeast
+Asian non-human primate relatives. Synteny analyses across 14 chromosome-scale
+\plas\ genomes identify large, conserved blocks enriched in core metabolic
+genes, while non-syntenic breakpoints harbor rapidly evolving gene families
+involved in the vertebrate host--parasite interface. Phylogenomic
+reconstructions under both concatenation and multispecies coalescent approaches
+consistently place the common ancestor of \spn{vivax} and \pvl\ within the
+Asian non-human primate parasite clade. Molecular clock analyses incorporating
+\spn{gonderi} date this common ancestor to the late Pleistocene (0.29--0.76~Ma),
+coinciding with documented periods of hominid migration between Africa and Asia,
+and place the \textit{Laverania} radiation in a timeframe consistent with the
+diversification of African hominids.
+
+\paragraph{Conclusions.}
+The \spn{gonderi} v2 genome provides a high-quality reference that significantly
+advances comparative genomics across \plas. The dual genome architecture
+revealed here---a conserved syntenic backbone juxtaposed with plastic
+subtelomeric compartments---may have facilitated repeated colonization of new
+vertebrate hosts throughout the evolutionary history of the genus. The results
+support an Asian origin for \spn{vivax} and are consistent with a secondary
+introduction of the \pvl\ lineage into Africa.
+
+%------------------------------------------------------------------------------
+\section{Introduction}
+\label{sec:ch2:intro}
+%------------------------------------------------------------------------------
+
+A central unresolved question in \plas\ biology concerns the origin of the
+\spn{vivax} lineage, the most geographically widespread human malaria parasite
+outside Africa. Genomic data exist for many of its Southeast Asian non-human
+primate relatives, collectively referred to as the ``\spn{vivax} clade,'' which
+includes zoonotic agents such as \spn{knowlesi} and \textit{P. cynomolgi} \parencite{tachibana2012cynomolgi,lapp2018knowlesi}, yet whether the lineage
+leading to \spn{vivax} originated in Africa or Asia has remained contentious
+\parencite{prugnolle2013vivax,liu2014africanorigin,daron2021vivax}.
+
+Resolving this question requires adequate representation of African non-human
+primate parasites in phylogenomic analyses, and \spn{gonderi} occupies a
+central position: it is one of the known \plas\ species infecting African Old-World monkeys (non-ape primates), having been described in mangabeys, drills
+(\emph{Mandrillus leucophaeus}), and mandrills (\emph{Mandrillus sphinx})
+\parencite{garnham1966malaria,coatney1971primate}.
+
+Early biological characterizations linked \spn{gonderi} to the vivax clade
+\parencite{coatney1971primate}, and subsequent single- and multi-locus
+phylogenies confirmed a shared common ancestor with \spn{vivax} and its Asian
+non-human primate relatives \parencite{escalante2005vivax,pacheco2018mode}.
+Nonetheless, the relative phylogenetic position of \spn{gonderi} and, by
+extension, the rooting of the most recent common ancestor of \spn{vivax} and
+\pvl\ have been disputed. Different studies recover conflicting topologies
+depending on gene choice, taxon sampling, and the handling of GC-content
+heterogeneity among \plas\ genomes
+\parencite{arisue2019apicoplast,pacheco2020phylogenetic,escalante2022tale}.
+
+A limiting factor in all prior analyses was the quality of the available
+\spn{gonderi} draft genome \parencite{honma2017draft}, which lacked
+chromosome-level contiguity, thereby preventing the accurate mapping required
+for robust phylogenomic inference and limiting the annotation of multigene
+families. The chromosome-level assembly presented in this chapter addresses
+that limitation and enables a comprehensive re-examination of \plas\ genome
+evolution and the origins of human malaria parasites.
+
+%------------------------------------------------------------------------------
+\section{Results}
+\label{sec:ch2:results}
+%------------------------------------------------------------------------------
+
+%..............................................................................
+\subsection{A Chromosome-Level Assembly of \spfull{gonderi}}
+\label{sec:ch2:assembly}
+%..............................................................................
+
+The updated genome assembly, hereafter \spn{gonderi}~v2, reduces the number of
+scaffolds from 743 (v1) to 72, with the 14 largest scaffolds each corresponding
+to one of the 14 \plas\ chromosomes. Average sequencing coverage reached
+$1{,}270\times$ (range: $729\times$--$4{,}022\times$), compared with $250\times$
+in v1 \parencite{honma2017draft}, and the N50 improved from 1.64~Mb to 2.13~Mb.
+The ambiguous-nucleotide ratio fell from 283.03 to 0.86 per 100~Kb. These
+metrics place \spn{gonderi}~v2 on quality parity with benchmark references such
+as \spn{cynomolgi} and \spn{vivax}~P01
+\parencite{auburn2016vivax,pasini2017cynomolgi}. Structural annotation yielded
+6{,}412 coding sequences (CDSs), excluding organellar genomes, representing an
+increase of 399 CDSs over v1. Two additional scaffolds encode the organellar
+genomes: a $\sim$173~Kb scaffold containing at least 53 tandem copies of the
+mitochondrial genome and a $\sim$34.5~Kb scaffold corresponding to the
+apicoplast. Organellar sequences were identical between assembly versions,
+confirming their integrity across sequencing approaches.
+
+%..............................................................................
+\subsection{The \spn{gonderi} \textit{pir} Gene Family}
+\label{sec:ch2:pir}
+%..............................................................................
+
+The \plas\ interspersed repeat (\emph{pir}) gene superfamily is one of the
+largest and most rapidly evolving multigene families in non-falciparum malaria
+parasites, with a suspected role in virulence and immune evasion
+\parencite{harrison2020pir,little2021analysis}. The high-contiguity v2 reference
+provides a significantly less fragmented landscape of this family within
+\spn{gonderi}. Specifically, 661 of 1{,}160 annotated \emph{pir} genes are now
+anchored on chromosomes (v2), an improvement over the v1 draft, where only 298
+of 914 loci were allocated \parencite{honma2017draft}. Furthermore, the
+\textit{pir} gene distribution in v2 is enriched in subtelomeric regions,
+mirroring the pattern observed in high-quality assemblies of \spn{cynomolgi} and
+\spn{vivax} \parencite{auburn2016vivax,pasini2017cynomolgi}.
+
+Reciprocal BLASTp comparisons of \emph{pir} proteins across six related genomes
+(\spn{gonderi}~v2, \spn{cynomolgi}~M, \spn{coatneyi}~Hackeri, \spn{knowlesi}~H,
+\pvl~Pvl01, and \spn{vivax}~P01) reveal that most paralogs cluster within rather
+than between species, consistent with rapid intra-lineage expansion and
+contraction \parencite{pasini2017cynomolgi}. Notably, approximately 10\% of
+\spn{gonderi}~\emph{pir} genes (114 of 1{,}160) form cross-species clusters of
+5--8 genes that include representatives from five or all six genomes in the
+comparison (\cref{fig:ch02:pir_network}). Of these putatively conserved
+\emph{pir} genes, 105 map to chromosome~1 in \spn{gonderi}; a parallel
+concentration of conserved \emph{pir} genes on chromosome~1 has been documented
+in \spn{vivax} and related species \parencite{auburn2016vivax,pasini2017cynomolgi},
+suggesting that the chromosomal localization of the conserved fraction of this
+family may reflect functional constraints rather than stochastic, neutral
+gene-order dynamics.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{../figures/ch02/pir.jpeg}
+  % FLAG: Keep the LoF title below; make the bold caption title match it exactly.
+  \caption[\textit{pir} gene protein similarity network among \textit{Plasmodium}
+           species]{
+    \textbf{\textit{pir} gene protein similarity network among \textit{Plasmodium}
+           species} The size of each node is determined by the
+    number of edges per node (or gene). The more edges a node has, the larger
+    its size.}
+  \label{fig:ch02:pir_network}
+\end{figure}
+
+%..............................................................................
+\subsection{Synteny Reveals a Bipartite Genome Architecture}
+\label{sec:ch2:synteny}
+%..............................................................................
+
+Synteny analyses across 14 chromosome-scale \plas\ genomes identify large,
+conserved blocks that are shared across the genus, punctuated by translocations,
+insertions, and deletions that delineate the major clades
+(\cref{fig:ch02:synteny_phylogeny}). Ancestral gene-order reconstruction using
+AGORA, followed by Gene Ontology enrichment analyses, reveals a clear functional
+dichotomy in this bipartite genome architecture: genes within syntenic blocks are
+significantly enriched for conserved metabolic and biosynthetic functions,
+suggesting that conserved gene order may be maintained by purifying selection on
+essential cellular processes. In contrast, regions at syntenic breakpoints are
+enriched for genes involved in the vertebrate host--parasite interface, including
+known or candidate virulence factors and members of multigene families associated
+with antigenic variation.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../figures/ch02/syntenyPgo.jpeg}
+  % FLAG: Keep the LoF title below; make the bold caption title match it exactly.
+  \caption[Phylogenomics and syntenic blocks across the \textit{Plasmodium}
+           genus.]{\textbf{Phylogenomics and syntenic blocks across the \textit{Plasmodium}
+           genus.} The phylogenetic tree was inferred using a maximum-likelihood method for
+    discrete characters, implemented in IQ-TREE, based on the synteny matrix,
+    following the protocol of \textcite{zhao2021synnet}. Syntenic blocks were
+    visualized using the R package GeneSpace \parencite{lovell2022genespace}.}
+  \label{fig:ch02:synteny_phylogeny}
+\end{figure}
+
+This pattern is consistent with a scenario in which a conserved syntenic
+backbone supports core parasite biology throughout the genus, while more plastic
+chromosomal compartments---predominantly subtelomeric regions subject to ectopic
+recombination---serve as evolutionary substrates for rapid diversification of
+host-interaction gene repertoires. Such a genomic architecture may have played a
+central role in facilitating host switches and the colonization of new vertebrate
+hosts during the evolutionary radiation of \plas.
+
+%..............................................................................
+\subsection{\textit{Plasmodium gonderi} and the
+  Origin of \spn{vivax}}
+\label{sec:ch2:phylo}
+%..............................................................................
+
+Phylogenomic species-tree inference under both concatenation (GTR+$\Gamma$+I,
+1{,}961 SC-OGs; MrBayes and IQ-TREE) and the multispecies coalescent
+(ASTRAL-III, from 1{,}961 individual gene trees) yields highly resolved,
+essentially congruent topologies (\cref{fig:intro:phylogeny,fig:ch02:t}). In
+both frameworks, all non-\textit{Laverania} primate parasites, including
+\spn{gonderi}, form a clade that shares a common ancestor with the rodent
+malaria parasites and \emph{Hepatocystis}~sp. 
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../figures/ch02/tree.jpeg}
+  % FLAG: Keep the LoF title below; make the bold caption title match it exactly.
+  \caption[Species tree reconstructions using concatenated and coalescent
+           methods]{
+    \textbf{Species tree reconstructions using concatenated and coalescent
+           methods} \textbf{a)} Phylogeny based on the concatenated alignment of
+    SC-OGs inferred using Bayesian and Maximum Likelihood methods.
+    \textbf{b)} Phylogeny based on the multispecies coalescent model from
+    individual SC-OG trees.}
+  \label{fig:ch02:t}
+\end{figure}
+
+\textit{Plasmodium gonderi} is consistently recovered as the sister taxon to a clade
+comprising the Asian non-human primate parasites together with \spn{vivax} and
+\pvl, rather than being placed basal to the entire assemblage or sister to
+\spn{vivax} alone. This topology places the most recent common ancestor of
+\spn{vivax} and \pvl\ unambiguously within the radiation of Southeast Asian
+parasites, a result consistent with both population-genomic and multi-locus
+studies supporting an Asian origin for the \spn{vivax} lineage
+\parencite{escalante2005vivax,prugnolle2013vivax,daron2021vivax}. Consequently,
+the African ape parasite \pvl\ is best interpreted as a secondary introduction
+of the Asian \spn{vivax} lineage into Africa, rather than evidence of an African
+origin for the clade.
+
+
+
+A further notable finding concerns \spn{inui}, which emerges as the non-human
+primate parasite sharing the most recent common ancestor with \spn{vivax}~+~\pvl,
+displacing \spn{cynomolgi} from the position it had held based on biological
+criteria \parencite{tachibana2012cynomolgi}. This result highlights the
+sensitivity of such inferences to taxon sampling and underscores the need for
+additional genomic data from gibbon and orangutan parasites.
+
+%..............................................................................
+\subsection{Time Estimates Place the Origin of \spn{vivax} in the
+  Late Pleistocene}
+\label{sec:ch2:time}
+%..............................................................................
+
+Relaxed molecular clock analyses were performed on a subset of 110 genes
+selected based on minimal topological conflict between gene trees and the species
+tree (see Section~\ref{sec:ch4:res:landscape}). Bayesian time trees were
+estimated under both autocorrelated and independent-rate models with two and
+three calibration scenarios; the autocorrelated model was best supported by the
+CorrTest statistic (CorrScore~$= 0.998$, $P < 0.001$) (\cref{fig:ch02:timetree}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{../figures/ch02/timetree.jpeg}
+  % FLAG: Keep the LoF title below; make the bold caption title match it exactly.
+  \caption[Time tree of primate malaria divergence based on 110 genes]{
+    \textbf{Time tree of primate malaria divergence based on 110 genes.} Divergence times were estimated using MCMCTree under the
+    \textbf{a)} autocorrelated and \textbf{b)} independent rate models, applying
+    three calibration constraints, including the origin of the
+    \textit{Laverania} clade. Calibration priors were uniform, as described in
+    the text. Times are shown in millions of years ago (Ma). 95\% credible
+    intervals (CrIs) for the major clades are provided in parentheses next to
+    the nodes.}
+  \label{fig:ch02:timetree}
+\end{figure}
+
+Under the three-calibration scenario, the origin of primate and rodent
+\plas\ is estimated at approximately 40--45~Ma, consistent with the origin of
+Catarrhine primates \parencite{cepeda2024gonderi}. The common ancestor of
+\spn{vivax} and \pvl\ is dated to 0.29--0.76~Ma (autocorrelated and
+independent-rate models, respectively), placing it in the late Pleistocene
+during a period of documented hominid dispersal between Africa and Asia. This
+interval is consistent with \spn{vivax} having established itself as a human
+parasite following human migration out of Asia, with \pvl\ subsequently
+introduced into Africa.
+
+Regarding the \textit{Laverania} clade, the three-calibration scenario yields an
+estimate of $\sim$6.68--6.98~Ma (95\%~CrI: 5.55--8.84~Ma), a timeframe that
+overlaps with the divergence of \emph{Homo} and \emph{Pan} (fossil and molecular
+estimates: 6.1--10~Ma) rather than with a very recent origin within a million
+years as proposed elsewhere \parencite{otto2018genomes}. This result supports
+the hypothesis that the diversification of \textit{Laverania} was shaped, at
+least in part, by the radiation of African hominids, potentially involving
+successive host switches among coexisting ape lineages.
+
+%------------------------------------------------------------------------------
+\section{Discussion and Conclusions}
+\label{sec:ch2:discussion}
+%------------------------------------------------------------------------------
+
+The \spn{gonderi}~v2 assembly resolves chromosome-level contiguity, gene-family
+content, and subtelomeric structure that were inaccessible in the prior draft,
+enabling three sets of analyses with implications beyond \spn{gonderi} itself
+\parencite{honma2017draft}.
+
+The bipartite genome architecture identified here---comprising a conserved
+syntenic backbone and a plastic subtelomeric compartment enriched for
+host-interface gene families---is consistent across all 18 genus-wide
+\plas\ assemblies examined, indicating that this organization is a genus-wide
+property rather than a lineage-specific feature. The concentration of
+virulence-associated families at syntenic breakpoints suggests that genome
+rearrangements have contributed to diversity at the host--parasite interface,
+providing a structural context for the repeated host-switching events documented
+in \plas\ phylogenies \parencite{harrison2020pir}.
+
+Phylogenomic analyses place \spn{gonderi} as sister to the Asian non-human
+primate clade, positioning the common ancestor of \spn{vivax} and \pvl\ within
+the Southeast Asian radiation. Under this topology, \pvl\ is most parsimoniously
+interpreted as a secondary introduction from Asia into Africa rather than
+evidence of an African origin for the clade. Molecular clock analyses date this
+common ancestor to the late Pleistocene, coinciding with documented periods of
+hominid dispersal between Africa and Asia \parencite{daron2021vivax}.
+
+\textit{Laverania} divergence-time estimates are inconsistent with a common
+ancestor younger than 1~Ma \parencite{otto2018genomes}. Analyses using models
+appropriate for species divergence place the \textit{Laverania} radiation within
+the timeframe of African hominid diversification, consistent with a scenario in
+which host and parasite histories have been intertwined over millions of years.
+Together, these results establish the evolutionary context for the \plas\
+diversity examined in subsequent chapters.
+
+\clearpage

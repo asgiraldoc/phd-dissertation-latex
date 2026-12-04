@@ -1,0 +1,321 @@
+%==============================================================================
+% CHAPTER 5 — Future Perspectives: Within-Species Genomic Dynamics
+% in the \spfull{cynomolgi} Complex
+%==============================================================================
+
+\chapter{\MakeUppercase{Future Perspectives}}
+\label{ch:future}
+
+
+%------------------------------------------------------------------------------
+\section{From Macroevolution to Microevolution}
+\label{sec:ch5:motivation}
+%------------------------------------------------------------------------------
+
+The preceding chapters converged on a coherent macroevolutionary
+picture of primate \plas: a conserved syntenic core and a
+hypervariable subtelomeric periphery populated by multigene families,
+with lineage-specific dynamics of duplication, codon adaptation
+(\emph{avgCAI}), and evolutionary rate covariance (ERC) that are at least
+partly life-cycle  stage-associated (Chapters~\ref{ch:gonderi}--\ref{ch:coatneyi}).
+At the genus scale, the \spn{vivax} clade is further characterized
+by rapid radiation, large ancestral effective population size, and
+reticulate evolution (Chapter~\ref{ch:delim}). The central prediction
+that motivates this chapter is that these same processes should leave
+measurable signatures \emph{within a single species}.
+
+\spfull{cynomolgi} is well-positioned for this test. It is a close relative to \spn{vivax}, harbors geographically structured
+strains (PcyA:
+Ceylon, Langur, Cambodian, PT1, Smith, Rossan, M, B across Southeast
+Asia; PcyB: Berok and Gombak in sympatry in Malaysia), and is a documented zoonotic agent. This chapter develops the
+microevolutionary program around four axes---codon-usage divergence,
+episodic selection, gene-family dynamics, and inter-strain
+introgression---all anchored on the highly divergent regions (HDRs)
+of the \spn{cynomolgi} pangenome.
+
+%------------------------------------------------------------------------------
+\section{HDRs as the Within-Species Variable Compartment}
+\label{sec:ch5:hdr_definition}
+%------------------------------------------------------------------------------
+
+Chapters~\ref{ch:gonderi} and~\ref{ch:coatneyi} approached genome
+architecture through complementary methods (synteny-based comparison and
+pangenome graph alignment, respectively) that converged on the same
+two-compartment organization: a conserved core and a hypervariable
+subtelomeric compartment, where multigene family
+expansion and immune-evasion functions are physically concentrated.
+If the same functional pressures operate within a species, an
+equivalent signal is expected between strain-specific subclades:
+contiguous regions where sequence divergence between PcyA and PcyB
+exceeds the background rate. Highly divergent regions (HDRs) are defined operationally as such
+regions (divergence $> 5$\,\% across 2.5\,kb sliding windows), and
+their gene content should recapitulate the functional axes identified
+at the macroevolutionary scale.
+
+HDRs are recovered on all 14 nuclear chromosomes
+(\cref{fig:ch5:hdr_distribution}), with disproportionate
+accumulation on chromosomes 9, 11, 12, and 14---the same chromosomes
+carrying the largest \emph{pir} clusters in \spn{vivax} and
+\spn{cynomolgi} (Chapters~\ref{ch:gonderi} and~\ref{ch:coatneyi}). GO enrichment of
+unique HDR-clade-specific genes (Bonferroni $p < 0.05$) recovers structural
+constituent of cytoskeleton, $\gamma$-tubulin complex, DNA-binding,
+protein dimerization, and cysteine-peptidase activities.
+HDR content is dominated by sequence-level divergence overlaid on a shared
+syntenic backbone, indicating that the variable compartment in
+\spn{cynomolgi} diversifies primarily through sequence change rather
+than structural rearrangement.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.65\textwidth]{../figures/ch05/fig5-0.jpg}
+  % FLAG: Keep the LoF title below; make the bold caption title match it exactly.
+  \caption[Highly Divergent Regions (HDRs) gene content and distribution across \textit{P. cynomolgi} species complex]{%
+    \textbf{Highly Divergent Regions (HDRs) gene content and distribution across \textit{P. cynomolgi} species complex.} Per-chromosome counts of genes partitioned into PcyA-restricted, PcyB-restricted, and
+    cross-Pcy conserved-but-divergent categories. GO enrichment of unique HDR-clade-specific genes,
+    recovering erythrocyte-invasion and antigenic-variation functions.}
+  \label{fig:ch5:hdr_distribution}
+\end{figure}
+
+%------------------------------------------------------------------------------
+\section{Mutational Regime and Codon-Usage Divergence}
+\label{sec:ch5:codon}
+%------------------------------------------------------------------------------
+
+Chapter~\ref{ch:coatneyi} showed that the variable compartment, enriched
+for recent duplicates under relaxed purifying selection, is also a
+compartment in which translational optimization is incomplete, as
+measured by \emph{avgCAI} contrasts across stages and paralog modes.
+The prediction at the within-species scale is direct: HDR codon
+usage should depart from the conserved core in the same direction
+in which \emph{avgCAI} departs from neutrality between stages,
+identifying HDRs as a translational-regime exception within an
+otherwise constrained genome.
+
+Relative Synonymous Codon Usage (RSCU) contrasts between HDR and conserved partitions are statistically
+significant (Mann--Whitney $U$, BH-corrected) for codons of Arg
+(AGA/AGG/CGA), Ser (AGC), Leu (TTA), and Cys (TGC), among others (\cref{fig:ch5:codon_busted}a). Furthermore, across PcyA, PcyB, \spn{vivax}, and \pvl, HDR genes show
+consistently weaker or negative Spearman correlations between ENC
+and GC3 relative to conserved genes (\cref{fig:ch5:codon_busted}b),
+indicating that codon usage in the variable compartment is
+decoupled from GC-mutational pressure and is instead shaped by
+compartment-specific selective or demographic processes.
+
+%------------------------------------------------------------------------------
+\section{Episodic Diversifying Selection: Terminal vs.\ Internal
+Asymmetry}
+\label{sec:ch5:selection}
+%------------------------------------------------------------------------------
+
+The polytomy-like radiation documented in Chapter~\ref{ch:delim}
+predicts that adaptive change should concentrate on terminal rather
+than internal branches, as the ancestral phase was too brief for a
+shared adaptive pulse to propagate across all descendant lineages.
+BUSTED-MH analyses across 2,099 orthogroups recover a 54-fold
+asymmetry consistent with this prediction: 163 orthogroups show
+episodic diversifying selection on terminal Pcy branches versus 3
+on internal branches (FDR $< 0.05$; \cref{fig:ch5:codon_busted}c).
+Neither Mann--Whitney enrichment nor GO analysis recovered
+significant overrepresentation of selected orthogroups within HDRs,
+indicating that strain-specific diversification has operated broadly
+across the genome rather than through targeted remodeling of the
+variable compartment.
+
+Among the three internal-branch hits is \textit{PcyRBP1a}, encoding
+reticulocyte-binding protein 1a, the key invasion ligand that
+mediates entry into reticulocytes, the immature red blood cells
+that \spn{vivax} and \spn{cynomolgi} preferentially invade. Its
+selection on a branch ancestral to all \spn{cynomolgi} strains
+indicates that the reticulocyte-invasion machinery itself carries
+a shared adaptive signal, connecting host-cell tropism directly to
+the clade-level radiation.
+
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1\textwidth]{../figures/ch05/fig5-1.jpg}
+  % FLAG: Keep the LoF title below; make the bold caption title match it exactly.
+  \caption[Codon-usage divergence and episodic diversifying selection
+  in HDRs]{%
+    \textbf{Codon-usage divergence and episodic diversifying selection
+  in HDRs.}
+    \textbf{(a)} Mean RSCU across PcyA and PcyB conserved and HDR
+    partitions, with \spn{vivax} and \pvl\ included as reference
+    comparators; significance annotated per codon (n.s., $\ast$,
+    $\ast\ast\ast$).
+    \textbf{(b)} ENC vs.\ GC3 with Wright's neutral curve overlaid
+    for PcyA, PcyB, \spn{vivax}, and \pvl; HDR loci (green)
+    show consistently weaker or negative Spearman correlations
+    relative to conserved genes across all four taxa.
+    \textbf{(c)} BUSTED-MH volcano plot across 2,099 orthogroups
+    including \spn{vivax} and \pvl\ branches as background; terminal Pcy branches
+    (red; $n = 163$) and internal Pcy branches (blue; $n = 3$) are
+    shown at FDR $< 0.05$. \textit{PcyRBP1a} is annotated as the
+    sole internal-branch hit with a documented role in reticulocyte
+    invasion.}
+  \label{fig:ch5:codon_busted}
+\end{figure}
+
+%------------------------------------------------------------------------------
+\section{Gene-Family Dynamics and the \emph{pir} Family}
+\label{sec:ch5:cafe5}
+%------------------------------------------------------------------------------
+
+Chapter~\ref{ch:gonderi} documented that the \emph{pir} family is
+distributed across many small, loosely connected orthogroups in
+\spn{cynomolgi} and \spn{vivax} (\cref{fig:ch02:pir_network}). This
+architecture, further supported by the ERC and family dynamics analyses
+in Chapter~\ref{ch:coatneyi}, suggests that antigenic diversity in the
+\spn{vivax} clade is generated through sequence-level divergence and
+ectopic recombination among paralogs rather than through concerted
+family-level amplification.
+
+The
+within-species prediction is therefore that \spn{cynomolgi}-specific
+expansions should diversify through the same dispersed mode,
+concentrated in the variable compartment.
+
+CAFE5 identifies 65 orthogroups significantly expanded exclusively
+in \spn{cynomolgi} relative to \spn{vivax} ($p < 0.01$),
+concentrated within or immediately adjacent to HDRs
+(\cref{fig:ch5:cafe5_pir}). Protein-cluster analysis recovers a
+single dominant module, OG0000058, populated almost exclusively by
+\emph{pir} genes (\cref{fig:ch5:cafe5_pir}a). Within this gene cluster, GARD detects two high-support recombination
+breakpoints consistent with gene conversion among paralogues (\cref{fig:ch5:cafe5_pir}b), and
+MEME/FEL identifies discrete codons under diversifying selection
+by site (\cref{fig:ch5:cafe5_pir}c-d), confirming that within-species \emph{pir} diversification
+proceeds through ectopic recombination and site-level selection---the
+dispersed mode anticipated from the genus-scale architecture
+documented in Chapter~\ref{ch:coatneyi}.
+
+
+
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../figures/ch05/fig5-2.jpg}
+  % FLAG: Keep the LoF title below; make the bold caption title match it exactly.
+  \caption[Gene-family expansion and antigenic-variation machinery
+  in \spn{cynomolgi}]{%Gene-family expansion and antigenic-variation machinery
+  in \spn{cynomolgi}
+    \textbf{(a)} The 65 orthogroups protein-cluster graph.
+    \textbf{(b)} GARD recombination-breakpoint support in the
+    OG0000058 alignment; two well-supported breakpoints may indicate
+    gene conversion among paralogues.
+    \textbf{(c-d)} MEME/FEL codon-by-codon profile for OG0000058;
+    sites with high non-synonymous rate and low $p$-value identify
+    residues under diversifying selection.}
+  \label{fig:ch5:cafe5_pir}
+\end{figure}
+
+%------------------------------------------------------------------------------
+\section{Demography and Chromosomal Introgression}
+\label{sec:ch5:introgression}
+%------------------------------------------------------------------------------
+
+Chapter~\ref{ch:delim} recovered two reticulation events in the
+\spn{vivax} clade localized to deep internal branches where ILS
+alone is insufficient to explain the observed gene-tree conflict (\cref{fig:ch4:network}).
+Berok and Gombak are sympatric in Malaysia, share a host
+(\emph{Macaca fascicularis}) and vector communities, creating ecological conditions for active strain-level introgression. Because ILS and introgression generate similar gene-tree
+conflict patterns, distinguishing them requires model comparison
+under the multispecies coalescent, in which the inheritance probability
+$\varphi$ is the estimable parameter that separates the two processes.
+
+Four BPP MSC-I models were compared by $\Delta\mathrm{AIC_M}$:
+$M_0$ (no gene flow; ILS only), $M_1$ (directional Berok$\to$Gombak),
+$M_2$ (directional Gombak$\to$Berok), and $M_3$ (bidirectional)
+(\cref{fig:ch5:bpp_introgression}a). Analyses were run independently
+for each of the 14 nuclear chromosomes and for a genome-wide dataset
+of 1,000 loci (\cref{fig:ch5:bpp_introgression}b). The genome-wide
+analysis favors $M_3$, and per-chromosome results show a mosaic
+pattern: seven chromosomes favor bidirectional exchange ($\varphi =
+0.10$--$0.60$), three favor directional $M_2$ (Gombak$\to$Berok), and four
+return $M_0$ as the best model. However, the $\Delta\mathrm{AIC_M}$
+for these four chromosomes is low, indicating that $M_0$ is selected
+by parsimony rather than as strong evidence against gene flow.
+Broader population-level sampling would provide the statistical
+power needed to resolve both the magnitude and direction of
+introgression on these chromosomes.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1\textwidth, height=13cm]{../figures/ch05/fig5-3.jpg}
+  % FLAG: Keep the LoF title below; make the bold caption title match it exactly.
+  \caption[Genome-wide and chromosomal introgression within
+  \spn{cynomolgi} clade B]{%
+    \textbf{Genome-wide and chromosomal introgression within
+  \spn{cynomolgi} clade B.}
+    \textbf{(a)} BPP MSC-I model schematic comparing $M_0$ (ILS
+    only; no gene flow) against $M_1$ (Berok$\to$Gombak), $M_2$
+    (Gombak$\to$Berok), and $M_3$ (bidirectional), with $\varphi$
+    as the inheritance probability through introgression.
+    \textbf{(b)} Per-chromosome and genome-wide (1,000 loci)
+    posterior $\varphi$ estimates for $M_1$--$M_3$ and
+    $\Delta\mathrm{AIC_M}$ relative to $M_0$; the mosaic pattern
+    of model support across chromosomes is consistent with the
+    large ancestral $\theta$ and short internal branches of the
+    \spn{vivax} clade.}
+  \label{fig:ch5:bpp_introgression}
+\end{figure}
+
+
+%------------------------------------------------------------------------------
+\section{Convergence and Integration}
+\label{sec:ch5:integration}
+%------------------------------------------------------------------------------
+
+Codon-usage divergence and \emph{pir}-family expansion localize to
+HDRs, identifying the variable compartment as the substrate of
+sequence-level diversification and antigenic turnover. Episodic
+selection is distributed genome-wide, indicating that strain-specific
+diversification has not been restricted to the subtelomeric
+compartment. Chromosomal introgression adds a demographic layer: PcyA
+and PcyB have not evolved in complete isolation, and the mosaic
+pattern of gene-flow models across chromosomes suggests that the
+extent of reticulation is underestimated by the current strain
+panel. These signals extend to the within-species scale the
+macroevolutionary dynamics documented in
+Chapters~\ref{ch:gonderi}--\ref{ch:delim}: the same
+compartmentalized architecture, family-level turnover, and
+reticulate ancestry recovered comparatively across the genus are
+operating within a single species on a contemporary timescale.
+Expanding the strain panel, resolving per-chromosome $\varphi$
+under larger sample sizes, and linking HDR gene content to invasion
+and serological phenotypes will determine the extent to which these
+microevolutionary mechanisms underlie the zoonotic potential of
+\spn{cynomolgi}.
+
+\begin{table}[!htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{5pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{@{} p{0.17\linewidth} p{0.14\linewidth}
+  p{0.28\linewidth} p{0.32\linewidth} @{}}
+    \toprule
+    \textbf{Axis} & \textbf{Scope} &
+    \textbf{Signal} & \textbf{Interpretation} \\
+    \midrule
+    Codon usage & HDR & Weaker ENC--GC3 correlation in HDRs &
+    Translational optimization relaxed in variable compartment \\
+    Gene-family & HDR & 65 Pcy-only orthogroups expanded & Antigenic turnover via gene conversion and
+    site-level selection \\
+    Episodic selection & Genome-wide &
+    163 terminal vs.\ 3 internal hits (FDR $<0.05$) &
+    Distributed strain diversification; \textit{rbp1a} on internal
+    branch \\
+    Introgression & Chromosomal mosaic &
+    $M_3$ genome-wide; $\varphi = 0.10$--$0.60$ on 10/14 chr. &
+    Sympatric reticulation; extent underestimated by current
+    strain panel \\
+    \bottomrule
+  \end{tabular}
+    \caption[Summary of microevolutionary signals in \spn{cynomolgi}]{%
+    \textbf{Summary of microevolutionary signals in \spn{cynomolgi}.} HDR-localized and genome-wide signals
+    together document a distributed radiation continuously with the
+    macroevolutionary dynamics of the \spn{vivax} clade.}
+  \label{tab:ch5:integration}
+\end{table}
+\clearpage
+
+\clearpage

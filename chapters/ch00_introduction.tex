@@ -1,0 +1,324 @@
+%==============================================================================
+% CHAPTER 0 — GENERAL INTRODUCTION
+% Narrative foundation based on:
+% Escalante, Cepeda & Pacheco (2022). Malaria Journal, 21:139.
+% https://doi.org/10.1186/s12936-022-04130-9
+%==============================================================================
+\phantomsection
+\addtocontents{toc}{\protect\noindent CHAPTER\protect\par}
+
+\chapter{\MakeUppercase{General Introduction}}
+\label{ch:intro}
+
+%------------------------------------------------------------------------------
+\section{Background and Rationale}
+\label{sec:intro:background}
+%------------------------------------------------------------------------------
+
+Among the five human malaria parasites, \spfull{falciparum} and \spn{vivax} are
+the most globally prevalent, and their differences are especially striking.
+\spfull{falciparum} invades erythrocytes of all ages and sequesters infected cells
+in the microvasculature, causing the most lethal form of human malaria
+\parencite{moreno2013coatneyi}. \spfull{vivax} preferentially invades
+reticulocytes, forms dormant liver stages (hypnozoites) capable of triggering
+relapses months or years after primary infection \parencite{cogswell1992relapse},
+and is the most geographically widespread human malaria parasite outside Africa.
+These contrasts (spanning erythrocyte tropism, gametocyte biology, relapse
+biology, and the molecular machinery of host-cell invasion) reflect independent
+origins, distinct host--parasite associations, and clade-specific molecular
+adaptations shaped over deep evolutionary time \parencite{escalante2022tale}.
+
+Understanding how this diversity arose, and whether its evolutionary signal can
+be recovered from extant genomes, is the central question of this dissertation.
+The following chapters address this question across three levels of analysis:
+between-species comparative genomics (Chapters~\ref{ch:gonderi}--\ref{ch:coatneyi}),
+species delimitation (Chapter~\ref{ch:delim}), and within-species population
+genomics (Chapter~\ref{ch:future}).
+
+%------------------------------------------------------------------------------
+\section{The Evolutionary Diversity of Primate \plas}
+\label{sec:intro:diversity}
+%------------------------------------------------------------------------------
+
+Malaria parasites were first discovered in non-human primates in orangutans and
+macaques imported to Europe at the turn of the twentieth century
+\parencite{garnham1966malaria,coatney1971primate}. Over the following century,
+systematic surveys identified dozens of species across Old-World primates and
+described three major radiations: a clade restricted to African hominids (the
+subgenus \emph{Laverania}, which includes \spn{falciparum})
+\parencite{sharp2020ape}, a broadly distributed Africa--Asia radiation (the
+subgenus \plas\ sensu stricto, encompassing the remaining human-infecting
+parasites), and a poorly characterized clade in lemurs
+\parencite{pacheco2011lemur,pacheco2022lemur}. Both major primate-infecting
+clades originated in Africa and diverged early in the evolutionary history of
+their catarrhine hosts \parencite{escalante2022tale,pacheco2018mode}.
+
+A species tree based on 1{,}028 single-copy nuclear orthologs recovers both clades as well-supported
+monophyletic groups (Figure~\ref{fig:intro:phylogeny}). \emph{Laverania}
+comprises at least seven species restricted to African hominids, with internal
+relationships consistent with a mix of host codivergence and host switching
+\parencite{krief2010diversity,liu2017wild,otto2018genomes,sharp2020ape}.
+The subgenus \plas\ represents a far broader radiation with striking phenotypic
+diversity, including quartan, quotidian, and tertian erythrocytic cycles;
+reticulocyte-restricted versus age-unrestricted erythrocyte invasion; relapsing
+versus non-relapsing biology; and markedly different degrees of host specificity
+\parencite{muehlenbein2015accelerated,escalante2022tale}. This diversity is
+consistent with a process of adaptive radiation, in which ecological opportunity
+across diverse host lineages drove rapid phenotypic differentiation
+\parencite{muehlenbein2015accelerated,escalante2022tale}.
+
+Within the subgenus \plas, the \spn{vivax} lineage is placed within the
+Southeast Asian radiation \parencite{escalante2005vivax,escalante2022tale}, and
+the presence of a \spn{vivax}-like parasite in African apes is consistent with
+a secondary back-introduction into Africa
+\parencite{liu2014africanorigin,gilabert2018plasmodium,daron2021vivax}.
+\spfull{malariae} shares its most recent common ancestor with parasites
+infecting African apes and later dispersed to the New World, where it infects
+diverse platyrrhine primates as \spn{brasilianum}
+\parencite{lalremruata2015brasilianum,rutledge2017plasmodium,plenderleith2019ancient,bajic2022first}.
+The two \spn{ovale} s.l.\ taxa circulate among humans and African apes, and are
+recovered as distinct non-recombining lineages by both morphological and
+molecular criteria
+\parencite{sutherland2010ovale,oguike2011ovale,fuehrer2022mpo}. Collectively,
+the available evidence indicates that the parasites causing human malaria are a
+polyphyletic group---a highly convergent collection of lineages whose
+overlapping phenotypes mask ancient evolutionary divergence.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1\textwidth]{../figures/ch01/fig1-1.png}
+  \caption[Phylogenomic tree of primate \plas]{
+    \textbf{Phylogenomic tree of primate \plas} Species tree of primate and rodent \plas\ inferred from 1{,}028 single-copy
+    nuclear orthologs under the multispecies coalescent. The two
+    monophyletic clades corresponding to the subgenera \emph{Laverania} and
+    \plas\ are highlighted. The \spn{vivax} lineage is placed within the
+    Southeast Asian radiation of the subgenus \plas. Avian parasites
+    (\spn{gallinaceum} and \spn{relictum}) serve as outgroups.}
+  \label{fig:intro:phylogeny}
+\end{figure}
+
+%------------------------------------------------------------------------------
+\section{Clade Genome Architecture}
+\label{sec:intro:genomearch}
+%------------------------------------------------------------------------------
+
+The deep divergence between \emph{Laverania} and the subgenus \plas\ is
+reflected not only in life-history phenotypes but also in genome architecture.
+The two subgenera differ in GC content and codon usage bias
+(Figure~\ref{fig:intro:gc_rscu}), the distribution of low-complexity regions,
+and the structure of subtelomeric multigene families
+\parencite{battistuzzi2016lcr,castillo2019gc,escalante2022tale}. Multigene
+families involved in host-cell invasion and antigenic variation are among the
+most divergent features between the clades. Critically, they concentrate in
+subtelomeric regions, where comparative inference is most challenging due to
+their repetitive nature and AT-rich content
+\parencite{auburn2016vivax,pasini2017cynomolgi}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1.0\textwidth]{../figures/ch01/fig1-2.jpeg}
+  \caption[Codon usage bias and GC content across \textit{Plasmodium} genomes]{
+    \textbf{Codon usage bias and GC content across \textit{Plasmodium} genomes.} Hierarchical clustering (average linkage) and heatmap of
+    Relative Synonymous Codon Usage (RSCU) values for all codons across
+    single-copy nuclear orthologs (SC-OGs).}
+  \label{fig:intro:gc_rscu}
+\end{figure}
+
+Even gene families initially described as shared across \plas, such as the
+\textit{merozoite surface protein} (\textit{msp}) genes, lack clear one-to-one
+orthologs between the two primate clades
+\parencite{rice2014msp,harrison2020pir}. A prominent molecular example
+illustrates how differential gene retention and loss between the subgenera can
+have direct functional implications. The PfRH5--PfCyRPA--PfRipr (RCR) invasion
+complex is essential for erythrocyte invasion in \spn{falciparum}
+\parencite{wong2019structure}: PfRH5 orthologs are restricted to
+\emph{Laverania}, while PfCyRPA and PfRipr orthologs exist across primate
+parasites but show divergent selection signatures (relaxed purifying selection
+for \textit{cyrpa} and intensified selection for \textit{ripr} in the
+\spn{vivax} clade) consistent with functional divergence outside
+\emph{Laverania} \parencite{knuepfer2019divergent}
+(Figure~\ref{fig:intro:msp}). Therefore, the subgenera differ not simply in the
+addition of novel genes, but in the differential retention and functional
+redeployment of ancestral features.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1\textwidth]{../figures/ch01/fig1-2.png}
+  \caption[Evolution of the RCR complex genes in primate \plas]{
+    \textbf{Evolution of the RCR complex genes in primate \plas.}
+    Distinct colors identify the clades compared to assess differences in the
+    strength of natural selection: the \spn{vivax} lineage (test group) is
+    highlighted in blue, while the subgenus \emph{Laverania} (reference group)
+    is indicated in green.}
+  \label{fig:intro:msp}
+\end{figure}
+
+These patterns motivate Chapters~\ref{ch:gonderi} and~\ref{ch:coatneyi}, which
+establish that a conserved chromosomal backbone is separated from dynamically
+evolving subtelomeres across \plas. Furthermore, they demonstrate that
+gene-family expansions within the \spn{vivax} clade proceed predominantly
+through dispersed duplications, with paralogs remaining under protein-level
+purifying selection while diverging significantly in synonymous codon usage.
+
+%------------------------------------------------------------------------------
+\section{Timing the Divergence of Primate \plas}
+\label{sec:intro:clock}
+%------------------------------------------------------------------------------
+
+Reconstructing the timeline of primate \plas\ diversification is inherently
+difficult: there are no parasite fossils, rate heterogeneity across lineages
+is substantial, and divergence-time estimates rely on secondary calibrations
+derived from host fossil records
+\parencite{pacheco2018mode,escalante2022tale}. Despite these challenges,
+Bayesian relaxed-clock analyses of mitochondrial genomes consistently place the
+origin of primate and rodent \plas\ at approximately 45~Ma, broadly coinciding
+with the radiation of Catarrhine primates \parencite{pacheco2018mode}. The
+split between \spn{falciparum} and its closest known relative in chimpanzees,
+\spn{reichenowi}, is estimated at approximately 6~Ma (range 4--8.4~Ma),
+consistent with the \emph{Homo}--\emph{Pan} divergence
+\parencite{escalante2022tale}.
+
+Within the subgenus \plas, placing the origin of the \spn{vivax} lineage
+depends critically on taxon sampling and the availability of phylogenetically
+informative outgroups. The chromosome-scale \spn{gonderi} genome presented in
+Chapter~\ref{ch:gonderi} provides a new calibration anchor for these estimates:
+time-tree analyses incorporating \spn{gonderi} place the common ancestor of
+\spn{vivax} and \spn{vivax}-like in the late Pleistocene (a period of active
+hominid migration between Africa and Asia) consistent with an Asian origin for
+the \spn{vivax} lineage and a subsequent secondary introduction into Africa
+\parencite{prugnolle2013vivax,daron2021vivax,cepeda2024gonderi}.
+
+%------------------------------------------------------------------------------
+\section{Species Boundaries as Testable Hypotheses}
+\label{sec:intro:delimitation}
+%------------------------------------------------------------------------------
+
+Like in other symbionts, any inference about host range, evolutionary history,
+or zoonotic risk depends on how \textit{Plasmodium} species boundaries are
+defined. Under the phylogenetic species concept, species are not fixed entities
+but testable hypotheses: independently evolving lineages supported by
+coalescent evidence \parencite{dequeiroz2007,WOS:000462179500012}. When applied
+to parasitic organisms and other symbionts, this framework requires that
+delimitation criteria be stated explicitly and that their sensitivity be
+evaluated---particularly because different marker sets and methods can produce
+different boundaries, with downstream consequences for epidemiological inference
+\parencite{perkins2011avian,outlaw2014delimitation,fuehrer2022mpo,pacheco2023origin}.
+
+Historically, species delimitation within the genus \textit{Plasmodium} has
+relied on morphological criteria evaluated via blood-stage light microscopy
+\parencite{garnham1966malaria}, occasionally supplemented by single-locus
+mitochondrial marker lineages. Phylogenomic analyses, however, frequently
+reveal gene-tree discordance arising from incomplete lineage sorting and
+introgression, which can mislead both species-tree inference and delimitation \parencite{WOS:000462179500012,morales2021disentangling,hibbins2022phylogenomic}.
+Because the evolutionary histories of \emph{Laverania} and the subgenus \plas\
+differ in diversification tempo, population sizes, and baseline levels of
+gene-tree discordance, operational criteria tailored for a specific clade may
+introduce artifacts in another. Chapter~\ref{ch:delim} addresses this directly
+by benchmarking multiple delimitation strategies---from genome-scale methods to
+practical single-locus alternatives---across major \plas\ clades.
+
+%------------------------------------------------------------------------------
+\section{Strain Divergence and the \emph{Plasmodium cynomolgi} Pangenome}
+\label{sec:intro:popgen}
+%------------------------------------------------------------------------------
+
+The between-species comparisons developed in Chapters~\ref{ch:gonderi}
+and~\ref{ch:coatneyi} reveal a conserved chromosomal backbone separated from
+dynamically evolving subtelomeric compartments, yet they cannot resolve the
+processes operating within a radiation: lineage-specific expansion of multigene
+families, episodic selection concentrated on individual branches, and gene flow
+among nascent lineages. Addressing these processes requires denser strain
+sampling and an analytical framework that represents the full sequence space of
+multiple genomes without collapsing variation onto a single linear reference
+\parencite{garrison2024building}.
+
+\spfull{cynomolgi} represents an ideal model for this purpose. As part of the
+species radiation leading to \spn{vivax} \parencite{escalante2022tale},
+\spn{cynomolgi} shares the defining biological traits of the \spn{vivax} clade
+(hypnozoite formation, relapse biology, and reticulocyte-restricted invasion)
+while offering a natural experiment in host-associated diversification across
+macaque and langur populations spanning South and Southeast Asia
+\parencite{krotoski1982observations,tachibana2012cynomolgi,pasini2017cynomolgi}.
+Its documented capacity for zoonotic transmission in Malaysia and Thailand
+\parencite{kojom2023plasmodium} raises questions about which genomic features
+underpin host-range breadth. 
+
+Pangenomic graph reconstructions identify highly divergent regions (HDRs;
+contiguous segments where inter-clade nucleotide divergence exceeds 5\%) on all
+14 nuclear chromosomes, concentrated in subtelomeres and internal islands
+(Figure~\ref{fig:intro:hdr_arch}). Therefore, in Chapter~\ref{ch:future}, four independent analytical layers
+characterize the microevolutionary dynamics of these strains. 
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1\textwidth]{../figures/ch01/hdr.png}
+  \caption[Pangenome graph topology and HDRs in \emph{P.~cynomolgi}]{%
+    \textbf{Pangenome graph topology and HDRs in \emph{P.~cynomolgi}} Conceptual schematic of the PGGB variation
+    graph. Shared paths form the collinear core genome; HDRs (shaded) are
+    defined as graph segments with inter-clade nucleotide divergence $>$5\% in
+    2.5-kb windows.}
+  \label{fig:intro:hdr_arch}
+\end{figure}
+
+
+Codon-usage
+divergence and \textit{pir}-family expansion map to HDRs, identifying the
+variable compartment as the substrate of translational and antigenic
+diversification; episodic diversifying selection is distributed genome-wide,
+but shows a strong bias toward terminal rather than internal branches; and
+introgression between the sympatric Berok and Gombak lineages follows a
+chromosomally mosaic pattern \parencite{WOS:000522248100021}. These signals
+extend the compartmentalization, gene-family turnover, and reticulate ancestry
+documented comparatively in earlier chapters to the within-species
+scale---showing that the same processes that shaped \textit{Plasmodium}
+diversification over deep time remain active within a single species on a
+contemporary timescale.
+
+
+%------------------------------------------------------------------------------
+\section{Dissertation Objectives}
+\label{sec:intro:objectives}
+%------------------------------------------------------------------------------
+
+This dissertation investigates the genomic basis of evolutionary diversity in
+primate \plas\ across three scales of analysis: between-clade comparative
+genomics, species delimitation, and within-species population genomics. The
+following specific objectives are addressed:
+
+\begin{enumerate}
+
+  \item Characterize the chromosomal architecture of the subgenus \plas\ by
+  generating chromosome-scale genome assemblies for key non-human primate
+  parasites, and refine divergence-time estimates for the \spn{vivax} lineage
+  (Chapters~\ref{ch:gonderi}--\ref{ch:coatneyi}).
+
+  \item Reconstruct the conserved gene-order backbone shared across primate
+  \plas\ and identify the structural remodeling events---such as synteny
+  breakpoints, lineage-specific rearrangements, and subtelomeric
+  expansions---that differentiate members of the \spn{vivax} clade
+  (Chapters~\ref{ch:gonderi}--\ref{ch:coatneyi}).
+
+  \item Determine the mode, extent, and evolutionary consequences of
+  gene-family diversification within the \spn{vivax} clade, evaluating the
+  contributions of duplication mode, post-duplication selective constraint,
+  stage-specific codon adaptation, and coordinated evolutionary rate variation
+  among paralogs (Chapter~\ref{ch:coatneyi}).
+
+  \item Determine how the choice of marker, method, and taxonomic sampling
+  affects species-boundary inference across \plas, and assess the reliability
+  of reduced-marker strategies against genome-scale coalescent benchmarks
+  (Chapter~\ref{ch:delim}).
+
+\end{enumerate}
+
+Building on these objectives, Chapter~\ref{ch:future} outlines a prospective
+research program that extends the dissertation to the within-species scale.
+Using a reference-free pangenome of \spn{cynomolgi}, it characterizes patterns
+of genomic divergence, gene-family evolution, and lineage-specific selection
+within the \spn{vivax} clade, and tests whether gene flow between sympatric
+strains has shaped the distribution of adaptive variation across the genome.
+Preliminary results are presented as future directions consistent with the
+analytical and conceptual framework developed in the preceding chapters.
+
+\clearpage

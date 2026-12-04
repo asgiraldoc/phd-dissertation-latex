@@ -1,0 +1,46 @@
+% frontmatter/toc_lists.tex
+% Table of Contents, List of Figures, and List of Tables.
+% Temple handbook: single-space within multi-line entries, double-space
+% between; leader dots with right-aligned page numbers (handled in
+% preamble/formatting.tex via tocloft).
+
+% ---- Table of Contents ----
+{
+  \hypersetup{linkcolor=black}
+  \renewcommand{\contentsname}{%
+    \makebox[\textwidth][c]{TABLE OF CONTENTS}%
+  }
+  \renewcommand{\cfttoctitlefont}{\Large\normalfont}
+  \renewcommand{\cftaftertoctitle}{%
+    \par
+    \noindent\makebox[\textwidth][r]{\normalfont\normalsize Page}%
+  }
+  \setlength{\cftaftertoctitleskip}{0pt}
+  \renewcommand{\cftchapfont}{\normalfont}
+  \renewcommand{\cftchappagefont}{\normalfont}
+  \renewcommand{\cftsecfont}{\normalfont}
+  \renewcommand{\cftsecpagefont}{\normalfont}
+  \renewcommand{\cftsubsecfont}{\normalfont}
+  \renewcommand{\cftsubsecpagefont}{\normalfont}
+  \tableofcontents
+}
+\clearpage
+% ---- List of Tables ----
+{
+  \phantomsection
+  \renewcommand{\listtablename}{\hfill\Large LIST OF TABLES\hfill}
+  \addcontentsline{toc}{chapter}{LIST OF TABLES}
+  \listoftables
+}
+\clearpage
+% ---- List of Figures ----
+{
+  \phantomsection
+  \renewcommand{\listfigurename}{\hfill\Large LIST OF FIGURES\hfill}
+  \addcontentsline{toc}{chapter}{LIST OF FIGURES}
+  \listoffigures
+}
+
+\clearpage
+
+

@@ -1,0 +1,81 @@
+% frontmatter/titlepage.tex
+% E-Title Page — Temple Graduate School Handbook (p.10, Appendix E).
+% No signatures in the uploaded PDF; the signed Signature Page is submitted
+% separately to the Graduate School.
+% This page is counted as page i but does NOT display a page number.
+
+\thispagestyle{empty}
+\newcounter{TempleSavedFrontPage}   % <-- AGREGAR (antes de línea 8)
+
+\begin{titlepage}
+  \begin{singlespace} % Fuerza el interlineado sencillo en esta página
+    
+    \vspace*{\fill} % Empuja el contenido hacia abajo
+
+    \begin{center}
+      % ---- Title (all caps, centered) ----
+      {\normalsize\small\bfseries\MakeUppercase{\DissTitle}\par}
+
+      \vspace{0.3in} % Ajusta este valor si necesitas más o menos separación
+
+      \noindent\rule{\textwidth}{1pt}
+      
+      \vspace{0.3in}
+
+      % ---- Degree statement ----
+      {\normalsize
+        A Dissertation\\
+        Submitted to \\
+        the Temple University Graduate Board\par}
+
+      \vspace{0.3in}
+
+      \noindent\rule{\textwidth}{1pt}
+      
+      \vspace{0.3in}
+
+      {\normalsize
+        In Partial Fulfillment\\
+        of the Requirements for the Degree \\
+        DOCTOR OF PHILOSOPHY\par}
+
+      \vspace{0.3in}
+
+      \noindent\rule{\textwidth}{1pt}
+      
+      \vspace{0.3in}
+
+      % ---- "by" + author name ----
+      {\normalsize by\par}
+      {\normalsize \DissAuthor\par}
+      {\normalsize \DissMonthYear\par}
+
+    \end{center}
+    
+    \vspace{0.3in}
+
+% ---- Committee block (typed, no signatures) ----
+    \begin{singlespace}
+      \begin{flushleft}
+        Examining Committee Members:\\
+        \bigskip
+        
+        \CommitteeAdvisorName, \CommitteeAdvisorRole, \CommitteeAdvisorAffil\\
+        \CommitteeChairName, \CommitteeChairAffil\\
+        \CommitteeMemberTwoName, \CommitteeMemberTwoAffil\\
+        \CommitteeExternalName,
+        \CommitteeExternalRole,
+        \CommitteeExternalAffil
+      \end{flushleft}
+    \end{singlespace}
+    \vfill
+
+
+
+    \setcounter{TempleSavedFrontPage}{\value{page}} 
+
+\end{titlepage}
+
+\setcounter{page}{\value{TempleSavedFrontPage}}   % <-- AGREGAR (después de línea 64)
+\stepcounter{page}     
+\clearpage

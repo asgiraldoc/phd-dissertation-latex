@@ -1,0 +1,480 @@
+%==============================================================================
+% CHAPTER 2 — Telomere-to-telomere Plasmodium coatneyi genome
+% Based on: Cepeda, Pacheco, Sullivan, Joyner, Carlton & Escalante (2026).
+% Submitted to BMC Microbiology.
+% Methods excluded (see Chapter~\ref{ch:methods}).
+% Abstract follows the BMC Microbiology structured format.
+%==============================================================================
+
+\chapter{\MakeUppercase{\textit{Plasmodium} Genome Architecture and Evolution}}
+\label{ch:coatneyi}
+
+
+%------------------------------------------------------------------------------
+\section{Abstract}
+\label{sec:ch3:abstract}
+%------------------------------------------------------------------------------
+
+\paragraph{Background.}
+Malaria parasite (\plas) genomes evolve rapidly, particularly near
+chromosome ends, where low-complexity subtelomeric regions harbor
+multigene families central to host--parasite interactions. The
+repetitive structure of these compartments makes them refractory to
+short-read assemblies, leaving them as unresolved gaps in most
+assemblies. This limitation is especially consequential in the
+\spn{vivax} clade, a phenotypically diverse group that includes
+parasites causing severe malaria, dormant liver-stage infections, and
+zoonotic disease. A high-quality, chromosome-complete reference is
+essential to characterize subtelomeric gene-family content, duplication
+dynamics, and genome architecture across the clade.
+
+\paragraph{Results.}
+A telomere-to-telomere (T2T) \emph{de novo} assembly of
+\spfull{coatneyi} (Hackeri strain; 27.7~Mb) is presented, together
+with updated structural and functional annotations for \spn{vivax} and
+\pvl\ genomes. The assembly resolves telomeric arrays at 22 of 28
+chromosome ends and identifies centromeres on all 14 chromosomes,
+closing more than 500 gaps from the previous draft. Pangenome-graph
+and ancestral gene-order analyses identify a conserved chromosomal
+backbone across the clade, summarized by 23 contiguous gene-order
+blocks that account for 60.52--90.45\% of genes depending on the
+species; most structural divergence is concentrated in subtelomeric
+compartments. Lineage-specific gene-family expansions are most
+pronounced in \spn{coatneyi} and are dominated by dispersed duplications
+($\sim$92.7\% of retained duplicate pairs). Retained paralogs
+preserve protein sequences under purifying selection ($\omega
+< 1$; median 0.27--0.34) while diverging strongly in synonymous codon
+usage (synCUFS medians 0.83--0.88). Stage-specific modeling of the
+average Codon Adaptation Index (avgCAI) reveals that parasite life-cycle stage explains most of the variance in duplicate-pair codon
+adaptation (in \spn{vivax}~P01), with late-schizont
+pairs showing higher codon adaptation and dormant-stage contexts
+(hypnozoites, trophozoites) showing reduced adaptation. Evolutionary
+rate covariation (ERC) network analyses recover duplication-mode-specific
+co-evolutionary communities whose eigengenes strongly track parasite
+stages, linking translational
+signals in individual duplicate pairs to modular, stage-structured
+evolutionary-rate programs at the network level.
+
+\paragraph{Conclusions.}
+The T2T \spn{coatneyi} reference resolves chromosome ends, centromeres,
+and repetitive subtelomeric compartments that were inaccessible in
+prior assemblies. Comparative analyses delineate a conserved
+chromosomal backbone from lineage-specific subtelomeric remodeling
+and reveal that dispersed gene duplication is the dominant mode of
+genomic innovation in the clade. Post-duplication divergence proceeds
+primarily through synonymous codon changes rather than amino acid
+substitutions, and codon adaptation is coupled to parasite life-cycle stage and duplication mode, a pattern reinforced at the network level
+by stage-structured ERC communities.
+
+%------------------------------------------------------------------------------
+\section{Introduction}
+\label{sec:ch3:introduction}
+%------------------------------------------------------------------------------
+
+The \spn{vivax} clade comprises some of the most phenotypically
+diverse and medically important \plas\ species outside the subgenus \textit{Laverania}
+\parencite{escalante2022tale,coatney1971primate}. Within this clade, \spn{coatneyi}
+occupies a special position as an experimental model for severe
+malaria in macaques: it exhibits cytoadherence of parasitized
+erythrocytes and organ sequestration reminiscent of \spn{falciparum}
+pathology, yet it belongs to the vivax clade
+\parencite{moreno2013coatneyi}. Comparative genomics of this clade can
+therefore illuminate both the shared genomic features of non-falciparum
+malaria parasites and the lineage-specific innovations that underlie
+phenotypic differences in virulence, host range, and life history.
+
+A practical obstacle to such comparisons is that \plas\ genomes
+remodel rapidly near chromosome ends. Subtelomeric regions are AT-rich,
+repetitive, and populated by rapidly evolving multigene families, including the \emph{pir} superfamily and the \emph{SICAvar} genes of
+\spn{knowlesi}, that are central to immune evasion and antigenic
+variation \parencite{harrison2020pir}. These features make subtelomeric
+sequences difficult to assemble with short read data or even standard
+long-read platforms, and these regions are frequently represented as gaps or
+fragmented contigs in existing references. Consequently, prior
+analyses of gene-family content, duplication dynamics, and lineage-specific
+innovation in the clade have operated on incomplete chromosome-end
+data.
+
+Here, three connected gaps are addressed. First, a T2T assembly of
+\spn{coatneyi} (Hackeri strain) is presented alongside updated
+annotations for \spn{vivax}~P01 and \pvl\ genomes, providing improved
+access to subtelomeric structure across the clade. Second,
+reference-free pangenome graphs and ancestral gene-order inference are
+used to partition the conserved chromosomal backbone from lineage-specific
+remodeling. Third, duplication mode, lineage-specific expansions, and
+post-duplication divergence are systematically quantified; stage-aware
+modeling of codon adaptation (avgCAI) and evolutionary rate covariation
+(ERC) networks are then used to test whether the functional consequences
+of duplication are organized by parasite life-cycle stage.
+
+%------------------------------------------------------------------------------
+\section{Results}
+\label{sec:ch3:results}
+%------------------------------------------------------------------------------
+
+%..............................................................................
+\subsection{A Telomere-to-Telomere assembly of \spfull{coatneyi}}
+\label{sec:ch3:res:assembly}
+%..............................................................................
+
+The T2T \emph{de novo} assembly of \spn{coatneyi} Hackeri (v2)
+spans 27.7~Mb across 14 chromosomes and achieves 97.8\% BUSCO
+completeness \parencite{manni2021busco}. Relative to the previous
+draft \parencite{chien2016high}, v2 closes more than 500 gaps
+and substantially improves contiguity in subtelomeric compartments.
+Telomeric repeat arrays (5$'$-GGGTT(T/C)A-3$'$) are resolved at
+22 of the 28 chromosome ends; interstitial telomeric sequences (ITSs)
+are detected within subtelomeric regions of chromosome~14. Centromeric
+positions --- identified as sharply AT-rich tracts ($\sim$1.8--2.3~kb;
+GC content 3--7\%) --- are assigned to all 14 chromosomes
+(\cref{fig:ch3:assembly}).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1\textwidth]{figures/ch03/Fig1-1.png}
+  
+  % FLAG: Keep the LoF title below; make the bold caption title match it exactly.
+  \caption[T2T assembly and chromosomal architecture of \textit{Plasmodium} genomes]{%
+    \small \textbf{T2T assembly and chromosomal architecture of \textit{Plasmodium} genomes.}
+    Rows represent genomes (color-coded) with 14 chromosomes ordered on a shared Mb axis. Gray and pale red ribbons denote collinear segments and inversions, respectively. Circles: putative centromeres; black triangles: confirmed telomeric arrays (5$'$ and 3$'$); blue arrows: interstitial telomeric sequences (ITSs).}
+  \label{fig:ch3:assembly}
+\end{figure}
+
+In parallel, structural and functional annotations were generated or
+updated for \spn{vivax}~P01 and \pvl\ genomes, enabling standardized
+cross-clade comparisons. These updated annotations correct gene models
+in subtelomeric regions where fragmented prior assemblies had led to
+artifactual truncations and incomplete gene-family inventories.
+
+
+%..............................................................................
+\subsection{Conserved Backbone and Subtelomeric Remodeling}
+\label{sec:ch3:res:backbone}
+%..............................................................................
+
+Reference-free pangenome graph alignments across the \spn{vivax} clade
+reveal that the chromosomal arms are highly collinear between species,
+while subtelomeric and other low-complexity compartments accumulate most of the structural variation (\cref{fig:ch3:pangenome}).
+
+\begin{SCfigure}[0.5][!htbp]
+  \centering
+  \includegraphics[width=0.73\textwidth]{../figures/ch03/Fig2ok-1.png}
+  
+  \caption[Reference-unbiased pangenome graph of the \textit{P. vivax} clade]{
+    \footnotesize \textbf{Reference-unbiased pangenome graph of the \textit{P. vivax} clade.} 
+    Chr01 alignment graph (PGGB v0.7.2; backbone: $\geq$5 kb, $\geq$90\% identity). 
+    \textbf{(a)} 2D view of Chr01 (5$'\to$3$'$); contiguous segments and \textit{bubbles} indicate shared backbone and lineage-specific paths. 
+    \textbf{(b)} GC-content tracks marking putative centromeres. 
+    \textbf{(c)} Magnified end-proximal bubble showing \spn{coatneyi} \textit{kir} and \textit{SICAvar} loci. 
+    \textbf{(d)} Unique genes at \textit{P. vivax} P01 3$'$ telomere. 
+    \textbf{(e)} Long telomeric repeat ([GGGTTTA]$_{450}$ in \textit{P. vivax} PAM) associated with structurally labile compartments.}
+  \label{fig:ch3:pangenome}
+\end{SCfigure}
+
+
+
+This qualitative partition is quantified by ancestral gene-order
+reconstruction, which identifies 23 contiguous ancestral gene-order
+blocks (contiguous ancestral regions, CARs) that collectively describe
+the 14 chromosomes of available \plas\ genomes. Depending on the
+species, these blocks account for 60.52--90.45\% of annotated genes
+(\cref{fig:ch3:ancestral_cars}), with the unassigned fraction concentrated in
+subtelomeric compartments undergoing lineage-specific remodeling. The 23-block scaffold thus provides a simple combinatorial description
+of \plas\ chromosome organization that is conserved across deep
+divergences within the genus, while the unassigned fraction
+identifies the dynamic compartments where gene-family content
+diverges between lineages (\cref{fig:ch3:ancestral_cars}).
+
+
+\begin{SCfigure}[0.45][!htbp] % El 1.2 ajusta el ancho relativo del caption
+  \centering
+  \includegraphics[width=0.635\textwidth]{../figures/ch03/Fig3ok-1.png}
+  
+  % FLAG: Keep the LoF title below; make the bold caption title match it exactly.
+  \caption[Ancestral regions and rearrangements in mammalian \textit{Plasmodium}]{
+    \footnotesize \textbf{Ancestral regions and rearrangements in mammalian \textit{Plasmodium}.} 
+    \textbf{(a)} ML phylogeny based on microsynteny; CARs (60.5--90.5\% assignment). 
+    \textbf{(b)} Color key (blocks $\geq$50 genes). 
+    \textbf{(c)} Rearrangement counts Fission/Fusion (F/F), Translocations (T), Inversions (I)}
+  \label{fig:ch3:ancestral_cars}
+\end{SCfigure}
+%..............................................................................
+\subsection{Subtelomeric Gene-Family Expansions}
+\label{sec:ch3:res:expansions}
+%..............................................................................
+
+Orthogroup inference across clade genomes followed by gene-family
+size evolution modeling identifies significant lineage-specific
+expansions and contractions (\cref{fig:ch3:cafe}a). The most
+pronounced expansions occur in \spn{coatneyi}, where subtelomeric
+compartments --- now fully resolved by the T2T assembly --- account
+for the bulk of the expanded gene-family content. Conversely,
+\pvl\ lineages show notable contractions relative to the inferred clade
+ancestor, consistent with the reduced genome size and gene content
+documented in prior drafts \parencite{gilabert2018plasmodium}.
+
+Expanded gene families in \textit{Plasmodium} are significantly enriched
+for host--parasite interaction terms in GO annotations, while
+gene families retained at ancestral copy numbers are enriched for
+conserved metabolic functions (\cref{fig:ch3:cafe}b). This functional dichotomy mirrors the
+syntenic backbone/subtelomeric contrast described in  Chapter~\ref{ch:gonderi}, reinforcing
+the view that genomic plasticity in \plas\ is compartmentalized
+and functionally organized.
+%..............................................................................
+\subsection{Duplication Mode and Functional Divergence Among Paralogs}
+\label{sec:ch3:res:dupmode}
+%..............................................................................
+
+Classification of duplicate pairs across vivax-clade genomes identifies
+four modes: tandem (TD), proximal (PD), transposed (TRD), and
+dispersed (DPS). Dispersed duplications account for $\sim$92.7\% of all
+retained duplicate pairs, whereas TD, PD, and TRD occur at much lower
+frequencies (0.5\%, 2.2\%, and 4.6\%, respectively). No pattern
+consistent with segmental or whole-genome duplication is detected
+(\cref{fig:ch3:cafe}c). This strong bias toward dispersed
+duplication indicates that most retained paralogs are separated by
+large genomic distances rather than generated by local tandem
+amplification, pointing instead to duplication mechanisms associated with subtelomeric compartments, such as repeat-mediated ectopic
+recombination.
+
+To assess post-duplication functional divergence, duplicate pairs were
+stratified by amino acid identity. Pairs with $\geq$50\% amino acid
+identity are enriched for KEGG terms associated with conserved cellular
+functions, whereas pairs with $<$50\% identity are enriched for
+host--parasite interaction terms (\cref{fig:ch3:cafe}d). This pattern suggests that the more
+sequence-divergent duplicates are involved in
+parasite--host interface processes, the same functional category that
+dominates subtelomeric expansions.
+
+\begin{SCfigure}[0.5][!htbp]
+  \centering
+    \includegraphics[width=0.65\textwidth]{../figures/ch03/Fig5ok-1.png}
+  
+  % FLAG: Keep the LoF title below; make the bold caption title match it exactly.
+  \caption[Gene-family turnover and duplication modes in the \textit{P. vivax} clade]{%
+    \footnotesize \textbf{Gene-family turnover and duplication modes in the \textit{P. vivax} clade.} 
+    \textbf{(a)} Gain/loss summary (CAFE5); green/red numbers indicate orthogroup expansions (+)/contractions (-) under a birth–death model. Blue numbers show gene-duplication events from orthogroup trees. 
+    \textbf{(b)} GO enrichment for non-background turnover in \spn{coatneyi} vs \spn{knowlesi} H (left) and \textit{P. vivax} P01 vs \spn{cynomolgi} M (right). 
+    \textbf{(c)} Distribution of duplicate pairs by mode: dispersed (DPS), proximal (PD), tandem (TD), or transposed (TRD). 
+    \textbf{(d)} KO identifiers stratified by protein-sequence divergence. Conserved housekeeping functions cluster in the low-divergence class ($\geq$50\% identity), while faster turnover at the host–parasite interface correlates with higher divergence.}
+  \label{fig:ch3:cafe}
+\end{SCfigure}
+
+%..............................................................................
+\subsection{Paralogs Preserve Proteins but Diverge at Synonymous
+Level}
+\label{sec:ch3:res:cufs}
+%..............................................................................
+
+Two complementary metrics of codon-usage divergence were computed for
+each duplicate pair: CUFS, which captures overall codon-composition
+differences (including amino acid composition), and synCUFS, which
+isolates synonymous codon preferences by normalizing within each amino
+acid family. Across all species and duplication modes, CUFS values are
+low (median $\sim$0.18--0.22), reflecting modest overall compositional
+differences between paralogs. In contrast, synCUFS values are
+high (median $\sim$0.83--0.88), indicating that paralogs
+diverge strongly in synonymous codon preference despite retaining
+similar amino acid compositions (\cref{fig:ch3:models}a). This
+dissociation is corroborated by the $\omega = dN/dS$ estimates: median
+values of 0.27--0.34 across modes confirm that protein sequences are
+maintained under purifying selection (\cref{fig:ch3:models}b).
+
+%..............................................................................
+\subsection{Codon Adaptation in Duplicate Pairs}
+\label{sec:ch3:res:avgcai}
+%..............................................................................
+
+Because all \spn{vivax}-clade genomes encode compact tRNA repertoires
+($\sim$36--46 genes; \cref{tab:ch3:trna}), translational efficiency is
+constrained by a limited isoacceptor pool, making codon composition a
+meaningful proxy for how well a gene is tuned to the available
+machinery at any given life-cycle stage. To test whether paralogs
+diverge in this tuning, the average Codon Adaptation Index
+(avgCAI)---the arithmetic mean CAI of both copies in a pair, computed
+relative to the top-15\% most highly expressed genes per stage---was
+modeled as a function of synonymous codon usage divergence (synCUFS),
+$\omega$, duplication mode, and parasite life-cycle stage \cref{eq:modelo_cai}. 
+
+\begin{equation}
+\label{eq:modelo_cai}
+\text{avgCAI} \sim z(Ka/Ks) \times \text{DupType} + z(\text{synCUFS}) \times \text{stage} \times \text{DupType}
+\end{equation}
+
+\begin{table}[htpb]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1} % Espaciado vertical elegante
+
+\resizebox{0.7\columnwidth}{!}{%
+\begin{tabular}{@{} c cccccc @{}}
+\toprule
+\rowcolor{HeaderBlue} 
+\textbf{\color{white}AminoAcid} & \textbf{\color{white}\textit{P. falciparum}} & \textbf{\color{white}\textit{P. malariae}} & \textbf{\color{white}\textit{P. o. curtisi}} & \textbf{\color{white}\textit{P. vivax}} & \textbf{\color{white}\textit{P. gonderi}} & \textbf{\color{white}\textit{P. coatneyi}} \\ \midrule
+
+\rowcolor{RowOdd} Ala  & 3 & 3 & 3 & 3 & 3 & 3 \\
+\rowcolor{RowEven} Arg & 4 & 4 & 4 & 4 & 4 & 4 \\
+\rowcolor{RowOdd} Asn  & 1 & 1 & 1 & 1 & 1 & 1 \\
+\rowcolor{RowEven} Asp & 1 & \cellcolor{LossRed}0 & 1 & 1 & 1 & 1 \\
+\rowcolor{RowOdd} Cys  & 1 & 1 & 1 & 1 & 1 & 1 \\
+\rowcolor{RowEven} Gln & 2 & 2 & 2 & 2 & 2 & 2 \\
+\rowcolor{RowOdd} Glu  & 2 & 2 & 2 & 2 & 2 & 2 \\
+\rowcolor{RowEven} Gly & 2 & 2 & \cellcolor{DiffOrange}1 & 2 & 2 & 2 \\
+\rowcolor{RowOdd} His  & 1 & 1 & 1 & 1 & 1 & 1 \\
+\rowcolor{RowEven} Ile & 2 & 2 & 2 & 2 & 2 & 2 \\
+\rowcolor{RowOdd} Leu  & 5 & 5 & 5 & 5 & 5 & 5 \\
+\rowcolor{RowEven} Lys & 2 & 2 & 2 & 2 & 2 & 2 \\
+\rowcolor{RowOdd} Met  & 1 & 1 & 1 & 1 & 1 & 1 \\
+\rowcolor{RowEven} Phe & 1 & 1 & 1 & 1 & 1 & 1 \\
+\rowcolor{RowOdd} Pro  & \cellcolor{DiffOrange}2 & 3 & \cellcolor{DiffOrange}2 & 3 & 3 & 3 \\
+\rowcolor{RowEven} SeC & 1 & 1 & 1 & 1 & 1 & 1 \\
+\rowcolor{RowOdd} Ser  & 4 & 4 & 4 & 4 & 4 & 4 \\
+\rowcolor{RowEven} Thr & 3 & 3 & 3 & 3 & 3 & 3 \\
+\rowcolor{RowOdd} Trp  & 1 & 1 & 1 & 1 & 1 & 1 \\
+\rowcolor{RowEven} Tyr & 1 & 1 & 1 & \cellcolor{LossRed}0 & \cellcolor{LossRed}0 & \cellcolor{LossRed}0 \\
+\rowcolor{RowOdd} Val  & 3 & 3 & 3 & 3 & 3 & 3 \\
+\rowcolor{RowEven} iMet & 1 & 1 & 1 & 1 & 1 & 1 \\ \midrule
+
+\rowcolor{TotalGreen} 
+\textbf{TOTAL} & \textbf{44} & \textbf{44} & \textbf{43} & \textbf{44} & \textbf{44} & \textbf{44} \\ \bottomrule
+\end{tabular}%
+}
+\caption[Nuclear tRNA gene counts per genome across the \textit{P. vivax} clade]{%
+    \textbf{Nuclear tRNA gene counts per genome across the \textit{P. vivax} clade.} 
+    Highlighted cells indicate gene loss (\colorbox{LossRed}{0}) or 
+    deviations from the genus count (\colorbox{DiffOrange}{n}).}
+\label{tab:ch3:trna}
+\end{table}
+
+
+
+
+
+Parasite life-cycle stage is the dominant predictor of avgCAI in \spn{vivax}~P01 (R$^{2} = 0.552$;
+\cref{fig:ch3:models}c). Late schizonts show the highest codon
+adaptation ($\beta = +0.0052$), consistent with intense translational
+demand during invasion preparation, whereas hypnozoites ($\beta =
+-0.0492$) and trophozoites ($\beta = -0.0578$) show markedly lower
+values, reflecting the translational reprogramming characteristic of
+quiescent stages \parencite{bunnik2016mrna}. Duplication mode
+modulates these effects: tandem duplicates (TD) show higher baseline
+codon adaptation ($\beta = +0.0108$) but a negative synCUFS
+interaction ($\beta = -0.0127$), indicating that synonymous divergence
+within TD pairs trades off against translational efficiency,
+particularly in hypnozoite contexts ($\beta = -0.0139$).
+
+\begin{figure}[!htbp]
+  \centering
+    \includegraphics[width=0.85\textwidth]{../figures/ch03/Fig6ok-1.png}
+  % FLAG: Keep the LoF title below; make the bold caption title match it exactly.
+  \caption[Evolutionary models for duplicate pairs in \spn{vivax}~P01]{%
+    \textbf{Evolutionary models for duplicate pairs in \spn{vivax}~P01}.
+    (a)~CUFS and synCUFS boxplots by duplication mode. (b)~$\omega = dN/dS$ distributions by
+    duplication mode; dashed red line marks $\omega = 1$. (c)~HC3-robust OLS regression coefficients 
+    ($\Delta$avgCAI) for the
+    best-supported stage-aware model predicting duplicate-pair codon
+    adaptation (avgCAI). Positive values indicate higher codon adaptation relative to the
+    reference and negative values indicate lower adaptation.}
+  \label{fig:ch3:models}
+\end{figure}
+
+
+
+%..............................................................................
+\subsection{Modular Evolution of Duplicate Genes}
+\label{sec:ch3:res:erc}
+%..............................................................................
+
+To test whether analogous
+stage-associated signals emerge at the level of coordinated
+co-evolutionary networks, ERC analyses were conducted separately for
+each duplication mode in \spn{vivax}~P01.
+ERC networks identify genes whose evolutionary rates shift in coordination, grouping them into co-evolutionary communities
+(modules) that are expected to reflect shared functional constraints or
+co-regulation \parencite{forsythe2025ercnet}.
+
+Despite the disproportionate numerical dominance of DPS, comparable numbers of ERC communities were
+recovered across all duplication modes in \spn{vivax}~P01  (\cref{fig:ch3:erc}). This
+decoupling of paralog abundance from community number indicates that
+duplicate genes tend to integrate into a limited repertoire of
+co-constrained programs rather than evolving as independent loci ---
+a result that would not be predicted if duplicates were free to
+diverge in an unconstrained, pairwise manner.
+
+Eigengene--stage correlations reveal
+strong and duplication-mode-specific stage associations in
+\spn{vivax}~P01 (\cref{fig:ch3:erc}). TD communities are positively
+correlated with late-schizont expression and negatively correlated
+with hypnozoite and trophozoite stages, mirroring the higher avgCAI
+of TD pairs in active replication contexts. DPS communities show
+the opposite pattern, aligning with hypnozoite and trophozoite
+expression, consistent with the lower avgCAI inferred for dispersed
+duplicates in dormant-stage contexts. TRD communities display mixed
+stage associations. 
+
+Thus, the pair-level signals identified by avgCAI modeling
+(\cref{sec:ch3:res:avgcai}) and the module-level signals revealed by
+ERC community eigengenes (\cref{fig:ch3:erc}) converge on the same
+biological conclusion: post-duplication divergence in the \spn{vivax}
+clade is not random with respect to the parasite life cycle, but is
+instead organized into stage-structured translational and evolutionary-rate
+programs that differ systematically by duplication mode.
+
+\begin{figure}[!htbp]
+  \centering
+    \includegraphics[width=0.8\textwidth]{../figures/ch03/Fig7ok-1.png}
+  
+  % FLAG: Keep the LoF title below; make the bold caption title match it exactly.
+  \caption[Duplication-mode-specific ERC communities and parasite-stage
+  associations in \spn{vivax}~P01]{%
+  \textbf{Duplication-mode-specific ERC communities and parasite-stage
+  associations in \spn{vivax}~P01.}
+    (a)~Evolutionary rate covariation (ERC) networks for \spn{vivax}~P01
+    genes, inferred separately by duplication mode (TD, PD, DPS, TRD).
+    Nodes represent genes; edges connect pairs with significant
+    evolutionary-rate covariation across lineages. (b)~Eigengene--stage association heatmap on ERC communities.
+    Each cell shows the Pearson correlation coefficient between the
+    community eigengene (first principal component of member-gene
+    expression) and each parasite stage, with BH-adjusted $P$-values
+    in parentheses.}
+  \label{fig:ch3:erc}
+\end{figure}
+
+
+%------------------------------------------------------------------------------
+\section{Discussion and Conclusions}
+\label{sec:ch3:discussion}
+%------------------------------------------------------------------------------
+
+The T2T \spn{coatneyi} assembly, together with the updated annotations for
+\spn{vivax} and \pvl, provides access to chromosome ends and their gene-family
+repertoire across the clade. Two partitioning approaches of the
+genome, reference-free pangenome graphs and ancestral gene-order
+reconstruction, converge on the same compartmentalization: a stable
+chromosomal core summarized by a small set of conserved gene-order blocks,
+flanked by subtelomeric regions where most lineage-specific structural and
+gene-content variation accumulates. Karyotypic rearrangements across the
+genus are limited rather than pervasive. This partition clarifies why
+earlier comparative analyses, restricted to syntenic backbones or
+fragmented chromosome ends, systematically underestimated lineage-specific
+expansions: the relevant variation is concentrated precisely in the
+compartments that prior assemblies failed to resolve.
+
+Within this architecture, gene duplication occurs primarily through dispersed events, with no evidence of whole-genome or segmental duplication. The spatial concentration of expansions in subtelomeric
+regions, combined with the near-absence of locally clustered duplicates, is consistent with repeat-mediated ectopic recombination as a dominant mechanism
+\parencite{dharia2010genome,bunnik2018changes}. Retained paralogs
+do not diverge through amino acid substitution but through synonymous
+codon preferences, subject to the constraint imposed by the compact tRNA
+repertoires of these genomes.
+
+Stage-specific modeling of codon adaptation
+and the eigengene structure of duplication-mode-specific ERC communities
+demonstrates that this synonymous divergence is organized by the parasite
+life-cycle stage: high codon adaptation aligns with stages of intense
+translational demand, whereas lower adaptation aligns with quiescent or transcriptionally
+reprogrammed stages \parencite{bunnik2016mrna,oberstaller2025supersaturation}. The convergence of pair-level and module-level signals on the same stage-associated structure argues against independent evolution of individual loci and instead supports to the rapid recruitment of duplicates into pre-existing co-regulatory
+programs, plausibly mediated by stage-specific three-dimensional genome
+reorganization \parencite{bunnik2018changes}.
+
+\clearpage

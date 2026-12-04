@@ -1,0 +1,84 @@
+% preamble/formatting.tex
+% Chapter/section heading formatting and page layout.
+% Handbook rules honored here:
+%   * No running heads; only a centered page number in the footer.
+%   * Major divisions begin on a new page.
+%   * TOC, List of Figures, List of Tables: leader dots and right-aligned page
+%     numbers; single-space within multi-line entries, double-space between.
+
+% ---- Chapter / section title styling (APA-friendly, Temple-compliant) ----
+\usepackage{titlesec}
+
+% Chapter: "CHAPTER N" on one line, centered, uppercase; followed by a
+% blank line, then the chapter title on a second line, centered.
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\centering}
+  {\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {12pt}
+  {\large\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+
+% Section: bold, flush left, title case
+\titleformat{\section}
+  {\normalfont\large\bfseries}{\thesection}{1em}{}
+% Subsection: bold italic
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\itshape}{\thesubsection}{1em}{}
+% Subsubsection: italic
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\itshape}{\thesubsubsection}{1em}{}
+
+% ---- TOC dotted leaders and page numbers for every level ----
+\usepackage{tocloft}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforechapskip}{4pt}
+\setlength{\cftbeforesecskip}{2pt}
+% Bold chapter entries to match APA-style TOC
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftchappagefont}{\bfseries}
+
+% ---- Page style: centered page number in footer, no running head ----
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+% Chapter-opening pages also get just the centered page number.
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+% ---- Figure / Table numbering ----
+% Handbook allows either (a) chapter-prefixed numbering (Fig. 1.1, 1.2, ...)
+% or (b) continuous numbering (Fig. 1, 2, ...). Chapter-prefixed is standard
+% for dissertations with independent manuscript-style chapters, which matches
+% the structure here.
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+
+% ---- Appendix figure/table numbering (A.1, A.2 ...) ----
+\makeatletter
+\AtBeginDocument{%
+  \g@addto@macro\appendix{%
+    \renewcommand{\thefigure}{\thechapter.\arabic{figure}}%
+    \renewcommand{\thetable}{\thechapter.\arabic{table}}%
+  }%
+}
+\makeatother
+
+\usepackage{xcolor} % Para poder usar colores
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,      % Quita los recuadros y colorea el texto
+    linkcolor=black,       % Color para links internos (capítulos, secciones)
+    citecolor=black,       % Color para las citas bibliográficas
+    urlcolor=black,        % Color para URLs externas
+    breaklinks=true       % Permite que los links se rompan en dos líneas
+}

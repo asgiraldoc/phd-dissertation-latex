@@ -1,0 +1,68 @@
+%==============================================================================
+% TEMPLE UNIVERSITY DISSERTATION
+% Author  : Axl S. Giraldo Cepeda
+% Program : PhD in Bioinformatics, Institute of Genomics and Evolutionary
+%           Medicine (iGEM), Temple University
+% Engine  : Compile with XeLaTeX or LuaLaTeX (recommended).
+%           A pdfLaTeX fallback path is provided in preamble/fonts.tex.
+% Style   : Formatted per the Temple Graduate School Dissertation and Thesis
+%           Handbook (Revised 11.11.25). APA 7 citations via biblatex-apa.
+%==============================================================================
+\documentclass[12pt,letterpaper,oneside]{report}
+
+% ---- Preamble (split into focused modules) ----
+\input{preamble/fonts}          % fontspec / inputenc+fontenc fallback
+\input{preamble/geometry}       % Temple margins (1.5in left; 1in top/right/bottom)
+\input{preamble/spacing}        % double spacing + selective single spacing helpers
+\input{preamble/packages}       % graphics, tables, math, hyperlinks, etc.
+\input{preamble/bibliography}   % biblatex APA 7 setup
+\input{preamble/formatting}     % headings, TOC dots, page style, figure/table refs
+\input{preamble/commands}       % project-specific helpers and shortcuts
+
+% ---- Dissertation metadata ----
+\input{metadata}
+
+% ---- Bibliography resource ----
+\addbibresource{bib/references.bib}
+
+\begin{document}
+
+
+
+
+%==============================================================================
+% FRONT MATTER  (lower-case Roman numerals; title page counted but not shown)
+%==============================================================================
+\TempleFrontMatter    % project command that sets up Roman pagination correctly
+\hypersetup{pageanchor=false}
+\include{frontmatter/titlepage}     % E-title page (page i, no number shown)
+\hypersetup{pageanchor=true}
+\include{frontmatter/abstract}
+\include{frontmatter/dedication}
+\include{frontmatter/acknowledgements}
+\include{frontmatter/toc_lists}     % Table of contents + List of figures/tables
+
+%==============================================================================
+% BODY  (Arabic pagination, beginning with 1 at Chapter 1 first page)
+%==============================================================================
+\TempleMainMatter
+\include{chapters/ch00_introduction}   % General Introduction (review-style chapter)
+\include{backmatter/methods}
+\include{chapters/ch01_pgonderi}       % Chapter 1: P. gonderi genome
+\include{chapters/ch02_pcoatneyi}      % Chapter 2: P. coatneyi T2T genome
+\include{chapters/ch03_delimitation}   % Chapter 3: Species delimitation
+\include{chapters/ch04_future}         % Chapter 4: Future directions / P. cynomolgi HDRs
+
+%==============================================================================
+% BACK MATTER
+%==============================================================================
+\include{backmatter/conclusions}
+
+\include{backmatter/bibliography}
+
+\appendix
+\renewcommand{\chaptername}{Appendix}
+\include{appendices/appendix_a}
+%\include{appendices/appendix_b}     % Add more as needed
+
+\end{document}

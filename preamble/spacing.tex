@@ -1,0 +1,25 @@
+% preamble/spacing.tex
+% Temple handbook spacing rules:
+%   * Double-space: body text, abstract, dedication, acknowledgments, preface.
+%   * Single-space (with double spacing between entries): TOC, lists of
+%     figures/tables, bibliography/references, notes, block quotations.
+%   * Block quotations (>= 40 words): single-spaced, indented 0.5 in from
+%     both left and right, no surrounding quotation marks.
+
+\usepackage{setspace}
+\doublespacing
+
+% --- Helper environment for Temple-compliant block quotations ---
+% (Named `templequote` to avoid clashing with csquotes' \blockquote command.)
+\newenvironment{templequote}{%
+  \begin{singlespace}%
+    \begin{quote}%
+}{%
+    \end{quote}%
+  \end{singlespace}%
+}
+
+% --- Prevent widows and orphans (handbook requires avoiding them) ---
+\widowpenalty = 10000
+\clubpenalty  = 10000
+\raggedbottom

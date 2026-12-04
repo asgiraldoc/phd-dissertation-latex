@@ -1,0 +1,171 @@
+%==============================================================================
+% MATERIALS AND METHODS
+%==============================================================================
+\chapter{MATERIALS AND METHODS}
+%\addcontentsline{toc}{chapter}{Materials and Methods}
+\label{ch:methods}
+
+Methods are presented at a general level: each section describes the general workflow applied across analyses rather than the specific parameter choices for each individual question. Chapter-specific deviations (sample subsets, taxon restrictions, additional filters) are stated in the relevant Results section.
+
+\section{Biological Material, Genomic Resources, and Data Curation}
+
+The reference strains sequenced \emph{de novo} in this dissertation were
+\spn{gonderi} (ATCC30045 strain) and \spn{coatneyi} (Hackeri strain), both
+maintained at the Centers for Disease Control and Prevention. For \spn{gonderi},
+three Illumina libraries (two 100~bp and one 150~bp paired-end) were combined
+with publicly available short-read data \citep{honma2017draft}. For
+\spn{coatneyi}, three new Illumina libraries were combined with publicly
+available PacBio long reads from the same strain \citep{chien2016high}.
+Genomic data for seven \spn{cynomolgi} strains were provided by Dr.~Chester Joyner
+(University of Georgia) and comprised, per strain, one Nanopore library and
+one 350~bp paired-end Illumina library, enabling the hybrid assemblies and
+population-level analyses.
+
+All remaining genome assemblies, annotations, and RNA-seq datasets used in
+comparative analyses were retrieved from NCBI, ENA, and SRA databases. For
+taxa available only as raw reads, gene sequences were reconstructed by mapping
+to the corresponding reference genome with \texttt{bwa-mem} v2.12
+\citep{li2013aligning} and retained only if they met two quality thresholds
+($\geq$95\% gene-length coverage and $\geq$30$\times$ sequencing depth).
+
+
+\section{Read Processing, \emph{de novo} Assembly, and Annotation}
+
+Read quality was assessed with \texttt{FastQC} v0.12.1, and adapters and low-quality bases were trimmed with \texttt{fastp} v0.23.4 \citep{chen2018fastp} or \texttt{Trimmomatic} \citep{bolger2014trimmomatic}. Reads mapping to the corresponding host genome (\emph{Macaca fuscata}; GCA\_963573635.1 / GCA\_003118495.1) were removed using \texttt{Bowtie2} \citep{langmead2012bowtie2} or \texttt{bwa-mem} v2.12 to minimize host contamination.
+
+Two complementary assembly strategies were applied. (i) For Illumina-only data (\emph{P. gonderi} v2), a hybrid \emph{de novo} approach was implemented in \texttt{MaSuRCA} \citep{zimin2013masurca} with parameters tuned for AT-rich apicomplexan genomes. (ii) For hybrid PacBio + Illumina data (\emph{P. coatneyi} v2), long reads were assembled with \texttt{Flye} v2.9.3 \citep{kolmogorov2019assembly} and polished iteratively with \texttt{Pilon} v1.24 \citep{walker2014pilon} until error-correction metrics plateaued; \texttt{SPAdes} v4.0.0 contigs were integrated using \texttt{samba.sh} (MaSuRCA toolkit) to assist gap closure in complex regions.
+
+Assembly quality and completeness were evaluated with \texttt{QUAST} v5.3.0 \citep{mikheenko2018versatile} and \texttt{BUSCO} v5.8.2 with the \texttt{Plasmodium\_odb13} dataset \citep{manni2021busco}. Chromosome-scale collinearity between assembly versions was verified by computing maximal unique match (MUM) anchors with \texttt{MUMemto} v1.3.4 \citep{shivakumar2026partitioned}.
+
+Structural and functional annotation of all new and updated genomes (\emph{P. gonderi}, \emph{P. coatneyi}, \emph{P. vivax}~P01, and \emph{P. vivax-like}) was carried out with \texttt{Companion} \citep{haese2024annotation} using \texttt{BRAKER} for gene prediction and \texttt{RATT} for annotation transfer; pseudochromosome contiguation was disabled. Non-coding RNAs (rRNA and tRNA) were identified with \texttt{Infernal} \citep{nawrocki2013infernal}. For \emph{P. gonderi} v2, four reference annotations (\emph{P. cynomolgi} M, \emph{P. malariae} UG01, \emph{P. vivax} P01, \emph{P. knowlesi} H) were tested as training sets for \texttt{Augustus} \citep{hoff2019predicting}, with \emph{P. cynomolgi} retained as the best-performing reference.
+
+Centromeres were identified as short windows ($\sim$1.8--2.3~kb) of sharply low GC content (3--7\%) cross-validated by positional synteny \citep{kelly2006evidence,hoeijmakers2012plasmodium}. Telomeric arrays and interstitial telomeric sequences (ITSs) were detected by scanning for the canonical \emph{Plasmodium} motif 5$^\prime$-GGGTT(T/C)A-3$^\prime$ with \texttt{Telociraptor} v0.11.0 and the Telomere Identification Toolkit \url{https://github.com/slimsuite/telociraptor}. Chromosome-scale feature tracks were visualized with \texttt{ChromSyn} v1.6.1 \citep{edwards2022phased}.
+
+\section{Orthology Inference and Gene-Tree Estimation}
+
+Orthologous gene groups were inferred with \texttt{OrthoFinder} v2.5 \citep{emms2019orthofinder}, run both at the genus scale (full taxon set) and within each major clade (\emph{Laverania}; \emph{Vinckeia}; \emph{P. vivax} clade; \emph{P. ovale}--\emph{P. malariae} clade), as clade-restricted runs substantially increase ortholog yield and locus length. Single-copy ortholog groups (SC-OGs / OSCGs) were retained as the reference dataset for phylogenomic analyses.
+
+For each ortholog, codon-aware alignments were generated with \texttt{MAFFT} v7.475 (L-INS-i / reverse-translation mode) \citep{katoh2013mafft}, refined with \texttt{PAL2NAL} where required, and filtered to remove loci shorter than 250~bp after alignment or carrying excessive gaps. For repetitive, AT-rich subtelomeric multigene families (e.g., \emph{pir}-like loci), alignment uncertainty is inherently elevated; these families were therefore subjected to additional column-confidence filtering, and downstream rate-based inferences derived from them are interpreted with corresponding caution (see Evolutionary-Rate Covariation Networks). Maximum-likelihood gene trees were inferred per locus with \texttt{IQ-TREE2} \citep{minh2020iqtree} under the best-fit substitution model selected by \texttt{ModelFinder}; branch support was assessed with UFBoot2 ultrafast bootstrap and SH-aLRT. Locus-level information content (treeness, saturation, long-branch score) was quantified with \texttt{PhyKIT} \citep{steenwyk2021phykit}.
+
+\section{Species-Tree Inference and Phylogenomic Discordance}
+
+Two complementary species-tree strategies were applied in parallel. Coalescent-based inference used \texttt{ASTRAL-III} and the ASTRAL/ASTER family of weighted-quartet methods \citep{zhang2025aster,zhang2018astral}, taking gene trees as input and accommodating multiple individuals per species when applicable. Supermatrix inference used Bayesian estimation in \texttt{MrBayes} v3.2.6 \citep{ronquist2003mrbayes} and maximum-likelihood estimation in \texttt{IQ-TREE2} on concatenated SC-OG alignments, with locus-specific substitution models. Bayesian convergence was assessed by average standard deviation of posterior probabilities ($<$0.01) and PSRF (1.00--1.02), discarding 50\% of samples as burn-in.
+
+Topological agreement between gene trees and the inferred species tree was quantified with normalized Robinson--Foulds (nRF) distances \citep{robinson1981rf} using the \texttt{phangorn} package in R; among-locus conflict was visualized with \texttt{DensiTree} \citep{bouckaert2010densitree}. Branch-level support beyond bootstrap was assessed with the gene concordance factor (gCF) and the site concordance factor (sCF) implemented in \texttt{IQ-TREE2} \citep{minh2020iqtree,lanfear2024meaning}; gCF--sCF profiles were partitioned by K-means clustering to identify resolved, ambiguous, anomaly-zone, and noise nodes across the genus.
+
+\section{Synteny, Pangenome Graphs, and Ancestral Gene-Order Reconstruction}
+
+Synteny was analyzed at three complementary scales. (i) Pairwise synteny blocks across genus-wide assemblies were detected with \texttt{DIAMOND} \citep{buchfink2015diamond} and \texttt{MCScanX} \citep{wang2012mcscanx}, and visualized with \texttt{GeneSpace} \citep{lovell2022genespace}. A synteny-based phylogenomic reconstruction was obtained with the \texttt{SynNet} pipeline \citep{zhao2021synnet}, in which a binary microsynteny matrix is inferred under maximum likelihood in \texttt{IQ-TREE} with 100 bootstrap replicates, rooted with \emph{P. relictum}. 
+
+(ii) Ancestral gene-order was reconstructed with \texttt{AGORA} \citep{muffato2023agora}, which infers contiguous ancestral regions (CARs) from weighted pairwise gene-adjacency comparisons across all internal nodes of the species tree. Genes assigned to CARs were used for downstream Gene Ontology (GO) enrichment analyses in \texttt{PlasmoDB} using \emph{P. falciparum} 3D7 as reference and Bonferroni-corrected \emph{p}-values.
+
+(iii) Reference-free pangenome graphs were built with \texttt{PGGB} v0.7.2
+\citep{garrison2024building}. The default identity thresholds in graph-based
+pangenome ecosystems are calibrated for prokaryotes, where a stringent cutoff
+of $\sim$97.5\% nucleotide identity is conventionally applied to delimit species
+or clusters and to exclude more divergent sequence. Applied to \emph{Plasmodium},
+this default proved excessively conservative: at prokaryote-level stringency the
+method failed to recover the expected within-clade groupings. Progressively
+relaxing the tolerance resolved this limitation. Increasing the divergence margin
+by 5\% (i.e., $\sim$95\% identity) was already sufficient to correctly cluster
+individuals of the same expected species relative to others within the
+\emph{P. vivax} clade. A further relaxation to 10\% divergence ($\geq$90\%
+nucleotide identity) yielded optimal resolution at the genus scale, capturing
+divergences and inter-specific relationships among more distantly related
+lineages. 
+
+Accordingly, graphs were built under a backbone threshold of
+$\geq$5~kb at $\geq$90\% identity for genus-wide analyses and $\geq$95\% identity
+within the \emph{P. vivax} clade. We note that this approach resolves only
+relatively closely related species: when \emph{P. gonderi} was included as an
+outgroup it was no longer correctly grouped, consistent with the method losing
+discriminatory power beyond a given divergence ceiling. Graphs were analyzed and
+visualized with \texttt{ODGI}.
+
+
+\section{Divergence Time Estimation}
+
+Bayesian relaxed-clock divergence-time estimation was performed in \texttt{MCMCTree} \citep{yang2006bayesian} on a subset of loci selected by minimal nRF distance between their gene-tree topology and the inferred species tree (threshold of nRF $\leq$ 4 topological changes). Two clock models were compared: autocorrelated rates and independent rates; the CorrTest statistic \citep{tao2019machine} was used to select between them. Calibration constraints, applied as uniform priors, were derived from vertebrate host fossil records compiled from the Paleobiology Database, as no \emph{Plasmodium} fossils are available \citep{pacheco2023origin}. Because these constraints function as secondary calibrations applied as fixed (hard) uniform bounds, they do not propagate the uncertainty of the underlying primary calibrations; consequently, the resulting posterior credible intervals should be regarded as lower bounds on the true temporal uncertainty, and the reported precision is partly conditional on the fixed bounds rather than fully estimated. Two independent MCMC chains were run for $10^8$ generations until convergence; 95\% credible intervals were reported for all major splits and interpreted in light of this caveat.
+
+\section{Gene-Family Dynamics and Duplication Mode}
+
+Gene-family size evolution was modeled with \texttt{CAFE5} v5.1 \citep{mendes2020cafe5} by fitting a birth--death process along the species tree under a single-$\lambda$ model. Families deviating significantly from background turnover were identified at a family-wise threshold of \emph{p} $<$ 0.05 (or \emph{p} $<$ 0.01 for within-species analyses). Orthogroup origin placement was inferred with the \texttt{Bridge} algorithm \citep{campos2024bridge} rooted with \emph{P. gonderi}, identifying the most recent common ancestor at which each orthogroup arose.
+
+Duplicate gene pairs were classified by genomic context with \texttt{DupGen\_finder} v2.0 \citep{qiao2019dupgenfinder} into four modes: tandem (TD; adjacent copies), proximal (PD; $\leq$10 intervening genes), transposed (TRD; relocated relative to the ancestral collinear block), and dispersed (DPS; neither adjacent nor collinear). Collinearity detection used MCScanX defaults recommended by DupGen\_finder. Highly similar duplicates (HSDs) were identified with \texttt{HSDFinder} v1.0 \citep{zhang2021hsdfinder} based on all-vs-all BLASTp and InterProScan results, requiring $\geq$200~aa aligned length, and stratified by amino acid identity ($\geq$50\% vs.\ $<$50\%). For protein-cluster visualization of expanded families, all-vs-all BLAST and Markov Clustering (MCL, inflation = 1.4) were applied; networks were rendered with \texttt{igraph} and \texttt{NetworkX}.
+
+Functional enrichment of orthogroups, syntenic blocks, and HDR-localized gene sets was assessed by hypergeometric / Fisher's exact tests with Benjamini--Hochberg or Bonferroni correction, using GO and KEGG annotations retrieved from \texttt{PlasmoDB} v67.
+
+\section{Codon Usage, Codon Adaptation, and Translational Constraint}
+
+Codon usage was characterized using complementary metrics. Relative Synonymous Codon Usage (RSCU) and the Effective Number of Codons (ENC) were computed with \texttt{codonW} v1.4.4, excluding genes shorter than 100 codons or containing internal stop codons; the ENC--GC3 plot was interpreted relative to Wright's neutral curve \citep{wright1990effective}. Between-genome RSCU patterns were compared by hierarchical clustering (average linkage). Codon Usage Frequency Similarity (CUFS) and synonymous CUFS (synCUFS), based on the square-root Jensen--Shannon distance between codon-frequency vectors, were computed to quantify codon-composition divergence between paralog pairs \citep{diament2014three}; synCUFS was obtained by normalizing within each amino acid family to isolate synonymous preference. Selective constraint at the protein level was estimated as $K_a/K_s$ ($\omega$) under the $\gamma$-MYN model in \texttt{KaKs\_Calculator} v2.0 \citep{zhang2022kaks_calculator}; pairs with $K_s \approx 0$ or saturated estimates were discarded.
+
+The Codon Adaptation Index (CAI) \citep{sharp1987codon} was computed against a reference set defined as the top 15\% most highly expressed genes per parasite stage (TPM-ranked). For each duplicate pair, the average CAI (avgCAI) was modeled as a function of synonymous divergence, protein-level constraint, duplication mode, and parasite stage:
+\begin{equation*}
+\mathrm{avgCAI} \sim z(K_a/K_s) \times \mathrm{DupType} + z(\mathrm{synCUFS}) \times \mathrm{stage} \times \mathrm{DupType}.
+\end{equation*}
+Models were fit by ordinary least squares (OLS). Although duplicate genes are nested within multigene families (e.g., \emph{pir}, \emph{kir}) that share subtelomeric loci---a structure that formally violates the OLS independence assumption and would motivate a mixed-effects specification with family-level random intercepts---an OLS framework with heteroscedasticity-consistent HC3-robust standard errors \citep{mackinnon1985some} was retained. This choice was made because the number of large families is small relative to the within-family variance of interest, rendering random-effect variance components weakly identified; HC3 standard errors remain valid under the resulting within-family error correlation and heteroscedasticity, yielding conservative inference on the fixed-effect coefficients without imposing a poorly constrained covariance structure. 
+
+We further note that, because both CAI and synCUFS are derived from the same underlying synonymous-codon counts, the two predictors are collinear; this collinearity is expected to inflate the standard errors and reduce the stability of the individual coefficient estimates, so coefficients on these terms are interpreted as partial associations rather than independent effects, and inference emphasizes the sign and significance of the retained interaction structure over point-estimate magnitudes. Nested specifications (main effects only; additive; two-way; full three-way interaction) were compared by $\Delta$AIC, and the best-supported specification was retained for inference. Stage-specific RNA-seq counts used to derive expression weights were generated by adapter-trimming with \texttt{fastp}, alignment with \texttt{HISAT2} v2.2.1 \citep{kim2019graph} against the matching reference annotation, processing with \texttt{SAMtools} v1.12 \citep{danecek2021twelve}, and gene-level quantification with \texttt{featureCounts} v2.0.3 \citep{liao2014featurecounts}.
+
+\section{Tests of Selection}
+
+Episodic diversifying selection was tested with \texttt{BUSTED-MH} \citep{murrell2015gene} and \texttt{aBSREL} \citep{smith2015less} in \texttt{HyPhy} v2.5 \citep{kosakovsky2020hyphy}, using two foreground-labeling strategies: (i) \emph{terminal}, with one test per terminal branch of the focal clade, and (ii) \emph{internal\_only}, applied to the branch ancestral to the focal clade. \emph{p}-values were corrected by Benjamini--Hochberg at the orthogroup level within each strategy. These codon-based selection tests require linear, site-homologous codon alignments and cannot operate directly on the pangenome variation graph. Although a reference-free pangenome graph was constructed for the within-species analyses (see Within-Species Pangenomics and Highly Divergent Regions), graph-native selection inference is not implemented in current frameworks and would be computationally intractable at the locus counts analyzed here; codon-model likelihoods are defined over fixed-length alignment columns, not over arbitrary graph traversals. 
+
+Selection testing was therefore performed on linear codon alignments extracted from orthologous graph paths. We acknowledge that collapsing the graph to linear alignments necessarily excludes structural variants, indels, and non-orthologous recombinant segments that contribute to subtelomeric \emph{pir} evolution; the selection results below should accordingly be read as applying to the orthologous, alignable backbone of each family rather than to its full structural diversity, which is instead captured by the graph-based and HDR analyses. Site-level evidence for diversifying selection was assessed with \texttt{MEME} \citep{murrell2012detecting} and \texttt{FEL} \citep{kosakovsky2005not}, which report site-wise $\alpha$, $\beta$, and posterior support. Intragenic recombination breakpoints in candidate multigene families (e.g., \emph{pir}) were detected with \texttt{GARD} \citep{kosakovsky2006automated} using three rate classes per site. For the RCR invasion complex and other focal gene sets, Bayesian gene trees were inferred with \texttt{MrBayes} and clade-specific selection regimes (relaxed vs.\ intensified) were compared using the appropriate HyPhy framework.
+
+\section{Evolutionary-Rate Covariation Networks}
+
+Evolutionary-rate covariation (ERC) networks---sets of genes whose evolutionary rates shift in coordination across lineages---were inferred separately by duplication mode and species with \texttt{ERCnet} v1.2.0 \citep{forsythe2025ercnet}, using hierarchical orthogroups from \texttt{OrthoFinder2} as input. The workflow generates multiple-sequence alignments, infers gene trees under best-fit models, reconciles gene trees against the species tree, and computes all-by-all branch-length correlations. Significant ERC edges were retained after BH correction ($p < 0.05$) and an effect-size threshold ($r^{2} > 0.5$); networks were clustered into communities with the fast-greedy algorithm. 
+
+Because ERC signal is derived from branch-length estimates, alignment noise is a recognized source of artifactual rate covariation: repetitive, AT-rich subtelomeric families such as the \emph{pir}-like loci carry elevated alignment uncertainty, and correlated alignment error among related loci can generate spurious branch-length correlations that are subsequently clustered into apparent modules. To limit this artifact, ERC inference for such families relied on the column-confidence--filtered alignments described above, and modules dominated by subtelomeric repeat families are interpreted conservatively, since part of their internal covariation may reflect shared alignment error rather than coordinated evolutionary-rate shifts. Module-level expression signal was summarized as the eigengene (first principal component of member-gene expression) using \texttt{WGCNA} v1.70-3 \citep{langfelder2008wgcna}, and correlated with one-hot--encoded parasite stages by Pearson correlation; \emph{p}-values were computed via \texttt{corPvalueStudent} and BH-corrected.
+
+\section{Species Delimitation, Polytomy Tests, and Reticulation}
+
+Multilocus species delimitation under the multispecies coalescent (MSC) was performed in \texttt{BPP} \citep{yang2015bpp,yang2014bpp,yang2010bpp} on a fixed guide tree, using A10 to infer genetic clusters and A00 to estimate population parameters ($\theta$, $\tau$). The MSC, as implemented in \texttt{BPP}, assumes a strictly bifurcating species history in which all gene-tree discordance arises from incomplete lineage sorting and no post-divergence gene flow occurs. This assumption is violated in clades for which reticulation is supported (notably the \emph{P. vivax} clade), where the model is structurally misspecified: in the presence of introgression, \texttt{BPP} tends to interpret gene flow as additional divergence and can therefore over-split admixing lineages into spurious species. 
+
+To mitigate this, delimitation outputs were not interpreted directly as species boundaries but were filtered with the genealogical divergence index (gdi), computed from $\theta/\tau$ and interpreted under the conventional thresholds ($>$0.7, species-level divergence; 0.2--0.7, ambiguous zone; $<$0.2, population structure) \citep{WOS:000408335700008,WOS:000462179500012}. We treat the gdi step explicitly as a heuristic correction rather than a model-based remedy: it down-weights weakly diverged splits that \texttt{BPP} may have inflated under unmodeled gene flow, but it does not formally accommodate reticulation. \texttt{BPP} with the gdi filter was retained over fully network-coalescent (MSC-i / MSC-with-introgression) delimitation because the latter requires the reticulation topology to be specified or co-estimated and scales poorly to the genus-wide locus counts used here; the explicit network-coalescent models were instead applied at the targeted within-species scale where the relevant reticulation configuration is tractable (see Population Structure and Introgression Testing).
+
+Gene flow at the genus scale was modeled under MSC-with-migration (MSC-M), and under MSC-with-introgression (\texttt{BPP} MSC-i) at the within-species scale, comparing nested introgression configurations (no flow, two unidirectional alternatives, and bidirectional flow) by $\Delta$AIC$_M$; the inheritance probability $\varphi$ was reported per chromosome and at the genome-wide level. MCMC chains were run with 4~$\times$~500{,}000 iterations, burn-in 100{,}000, thinning 10, and convergence assessed by ESS $>$ 200 across replicates.
+
+Polytomy / rapid-radiation signal was tested with the quartet-frequency
+framework of MSC \citep{zhang2018astral} implemented in \texttt{Pro-ASTRAL} and
+\texttt{PhyKIT} \citep{steenwyk2021phykit}: under the null of a near-zero
+internal branch, the three alternative quartet resolutions are expected at equal
+frequencies. This test was applied to all four major clades, but incomplete
+lineage sorting consistent with a rapid radiation was supported only in the
+rodent-parasite clade (\emph{Vinckeia}); for the remaining three clades the
+rapid-radiation hypothesis was rejected. In parallel, phylogenetic networks were
+inferred under maximum likelihood with \texttt{PhyloNet} \citep{wen2018phylonet}
+and under a Bayesian framework with the \texttt{SpeciesNetwork} package in
+\texttt{BEAST2} \citep{bouckaert2014beast2}, allowing one or more reticulation
+nodes. Network inference was likewise performed for all four clades; significant
+evidence of reticulation was recovered only in the \emph{P. vivax} clade,
+whereas the remaining three clades were best explained by a fully resolved
+species tree without reticulation.
+
+Marker-based delimitation benchmarking was performed with \texttt{ASAP} \citep{puillandre2021asap} and \texttt{mPTP} \citep{kapli2017mptp}, applied at both genus-wide and clade-specific scales on multilocus nuclear matrices, full mitochondrial genomes, and 3~kb and 470~bp mitochondrial fragments. Agreement between alternative partitions and the genome-scale BPP reference was quantified with \texttt{LIMES} \citep{ducasse2020limes}, reporting Match Ratio (MR) and the taxonomic congruence index ($C_{\mathrm{tax}}$).
+
+\section{Cophylogenetic Reconciliation}
+
+Event-based host--parasite reconciliations were inferred with \texttt{Jane4}
+\citep{conow2010jane}, mapping parasite phylogenies inferred here onto published
+host mitochondrial phylogenies. This analysis was restricted to the
+\emph{Laverania} and \emph{P. malariae} clades, as these were the only groups
+for which fully resolved phylogenies were available for both host and parasite,
+a prerequisite for reliable cophylogenetic reconciliation. The standard
+event-cost regime (cospeciation = 0, duplication = 1, duplication-with-host-switch
+= 2, loss = 1, failure-to-diverge = 1) was used, and the reconciliation with the
+minimum total cost across explored parameter sets was retained.
+
+
+\section{Within-Species Pangenomics and Highly Divergent Regions (HDRs)}
+
+A reference-free pangenome graph was built with \texttt{PGGB} across the eight new assemblies \citep{garrison2024building}, public \emph{P. vivax} and \emph{P. vivax-like} references, calibrated to preserve collinearity in blocks $>$10~kb (\texttt{-s}, \texttt{-p}, \texttt{-n 8}) at the within-\emph{P. vivax}-clade identity threshold ($\geq$95\%) established above; the pipeline ran \texttt{wfmash} (all-vs-all mapping), \texttt{seqwish} (graph induction), and \texttt{smoothxg} (1D smoothing). Graphs were processed with \texttt{ODGI} to extract clade-specific paths and compute sliding-window divergence matrices (1~kb windows, 200~bp step). Highly Divergent Regions (HDRs) were defined operationally as contiguous graph segments with mean inter-clade nucleotide divergence $>$5\% between PcyA and PcyB. HDR gene content was annotated by projecting clade-specific GFFs onto pangenome coordinates and partitioned into three categories: cross-Pcy conserved-but-divergent, PcyA-restricted, and PcyB-restricted. Whereas the codon-based selection tests above operate on the linearized orthologous backbone, the HDR analysis is performed natively on the graph and therefore retains the structural variants, indels, and non-orthologous recombinant segments that the linear extraction necessarily discards; the two analyses are thus complementary, addressing the alignable and the structurally divergent fractions of subtelomeric variation, respectively.
+
+\section{Population Structure and Introgression Testing}
+
+Within-species population structure was characterized with a multilayer-perceptron (MLP) neural classifier trained on the frequentist allele distribution under 10-fold cross-validation (ROC AUC reported), recovering two discrete clusters (PcyA, PcyB) within \emph{P. cynomolgi}. A pangenome-based maximum-likelihood phylogeny was inferred with \texttt{IQ-TREE2} under GTR+$\Gamma$+I and 1{,}000 ultrafast bootstraps on concatenated pangenome paths. Introgression between sympatric PcyB strains (Berok and Gombak) was tested chromosome-by-chromosome under the BPP MSC-i framework \citep{WOS:000522248100021}, comparing four nested models by $\Delta$AIC$_M$: $M_0$ (ILS only, no gene flow), $M_1$ (directional Berok$\to$Gombak), $M_2$ (directional Gombak$\to$Berok), and $M_3$ (bidirectional, BDI). \emph{P. vivax} was retained as outgroup in all models, and the inheritance probability via introgression $\varphi$ was reported per chromosome and on a genome-wide dataset of 1{,}000 loci.
+
+\section{Software, Reproducibility, and Data Availability}
+
+All analyses were executed on the Escalante-Pacheco Lab server. Bespoke scripts for assembly post-processing, codon-usage analyses, OLS modeling, ERC--WGCNA integration, pangenome path extraction, and HDR delimitation are deposited at \url{https://github.com/EscalanteLab/plasmodium-coatneyi-t2t.git}. New genome assemblies and raw reads generated in this dissertation are available under NCBI BioProject PRJNA928704 (\emph{P. gonderi} v2; GenBank JARBEB000000000.1) and PRJNA1455647 (\emph{P. coatneyi} Hackeri v2); the \emph{P. cynomolgi} multistrain assemblies will be released through NCBI and PlasmoDB upon publication of the corresponding manuscript.

@@ -1,0 +1,669 @@
+
+%==============================================================================
+% CHAPTER 4 — Life history matters: speciation and the species problem
+% Source: Cepeda, Pacheco & Escalante. "Life history matters: the speciation
+% and species problem in Plasmodium" (manuscript in preparation).
+% Methods excluded (see Chapter~\ref{ch:methods}).
+%==============================================================================
+
+\chapter{\MakeUppercase{Phylogenomics Speciation models in
+\emph{Plasmodium}}}
+\label{ch:delim}
+
+%------------------------------------------------------------------------------
+\section{Abstract}
+\label{sec:ch4:abstract}
+%------------------------------------------------------------------------------
+
+\paragraph{Background.}
+Species boundaries in \plas\ define the operational units used in
+evolutionary inference and malaria surveillance, yet they have
+historically been inferred from morphology, life-history traits, or
+single mitochondrial markers that capture only a partial view of their
+evolutionary history of these lineages. Whether a single, genus-wide delimitation rule
+remains reliable when gene-tree discordance is itself heterogeneous
+across clades, and how reduced-marker strategies perform against
+genome-scale benchmarks, are unresolved.
+
+\paragraph{Results.}
+Single-copy ortholog datasets were assembled from 84 publicly
+available genomes and SRA-derived reconstructions across primate-
+and rodent-infecting \plas\ lineages. Phylogenomic discordance was
+quantified with gene-tree comparisons and concordance factors;
+genome-scale species trees and multilocus species delimitation were
+inferred under the multispecies coalescent (MSC), with posterior
+estimates of effective population size ($\theta$) and divergence
+time ($\tau$) summarized via the genealogical divergence index (gdi).
+No ortholog gene tree matched the species tree, and discordance
+varied systematically by clade: near-complete concordance in the
+\spn{ovale}--\spn{malariae} clade, localized conflict in
+\textit{Vinckeia}, intermediate patterns in \textit{\pfcl}, and
+pervasive discordance in the \spn{vivax} clade. Host association, rapid-diversification signal, and reticulation were
+assessed with event-based cophylogenetic reconciliation,
+quartet-frequency polytomy tests, and phylogenetic networks. Reduced-marker benchmarking showed that a multilocus panel and the complete
+mitochondrial genome best reproduced genome-scale partitions and
+topology, while shorter mitochondrial barcodes performed
+inconsistently across clades.
+
+\paragraph{Conclusions.}
+The analysis of \plas\ species with genome data available does not support a single, genus-wide delimitation criterion. The
+clade-specific signatures recovered here---rapid radiation with
+reticulation in the \spn{vivax} clade, protracted divergence with
+host switching in \textit{\pfcl}, concordant boundaries with cryptic
+species and recent host transitions in the
+\spn{ovale}--\spn{malariae} clade, and ILS-dominated rapid divergence
+in \textit{Vinckeia}---reflect distinct evolutionary regimes that
+determine which markers and models remain reliable in each context.
+Robust inference, therefore, requires clade-aware, multilocus
+strategies, with mitochondrial genomes used primarily for biodiversity surveys, and genome-scale follow-up triggered by any taxonomic conflict.
+
+%------------------------------------------------------------------------------
+\section{Introduction}
+\label{sec:ch4:intro}
+%------------------------------------------------------------------------------
+
+Accurate species delimitation in \plas\ (order Haemosporida) underpins both
+evolutionary and macroecological inferences and epidemiological surveillance:
+species are the operational units used to estimate diversity, host specificity,
+and zoonotic risk
+\parencite{outlaw2014delimitation,perkins2011avian,fuehrer2022mpo,pacheco2023origin}.
+More than 200 \plas\ species infecting birds, reptiles, and mammals have been
+described from morphology and life-history traits
+\parencite{garnham1966malaria,coatney1971primate}, but molecular data have
+repeatedly revised, collapsed, and subdivided those classifications.
+
+The problem is not unique to \plas: across parasite genera, species boundaries
+depend jointly on the operational concept (biological, phylogenetic,
+evolutionary, phenotypic) and on the data used to apply it. In \plas, however,
+a central empirical complication is that life-history characters (erythrocyte
+tropism, periodicity, and relapse biology) are convergent across lineages
+\parencite{escalante2022tale,cogswell1992relapse}, so such phenotypes are a
+weak proxy for phylogeny. Reliance on single mitochondrial markers compounds
+the problem: more than 1{,}500 lineages based on \textit{cytb} fragments
+registered for avian malaria parasites alone illustrate how lineage discovery
+can outpace formal species hypotheses without resolving them
+\parencite{outlaw2014delimitation,sato2021plasmodium}.
+
+Under the phylogenetic species concept, species are testable hypotheses:
+independently evolving lineages supported by coalescent evidence, where
+monophyly is evidence rather than a prerequisite
+\parencite{dequeiroz2007,WOS:000462179500012}. Nevertheless,  genome-scale data expose an
+additional layer of complexity: gene trees routinely display deep
+topological conflict arising from biological processes such as incomplete lineage sorting (ILS),
+introgression, and rapid radiation
+\parencite{pamilo1988relationships,degnan2009gene,morales2021historical}, as
+well as technical artifacts due to stochastic sampling in short loci or alignment error. A
+delimitation framework that ignores this heterogeneity either overfits
+boundaries to the idiosyncrasies of a single locus, or underfits by
+collapsing real but recent lineages.
+
+This chapter develops a clade-aware, genome-scale delimitation framework and
+uses it to address three questions: (i) how heterogeneous is gene-tree
+discordance across \plas, and does its pattern align with clade-level
+differences in effective population size and divergence time; (ii) which
+speciation modes best explain the genomic signatures observed in each major
+clade, and how do they map onto life-history differences across the genus; and
+(iii) how well do commonly used reduced-marker strategies reproduce genome-scale
+partitions across the genus.
+
+
+%------------------------------------------------------------------------------
+\section{Results}
+\label{sec:ch4:results}
+%------------------------------------------------------------------------------
+
+%..............................................................................
+\subsection{Gene-Tree Landscape and Concordance Across the Phylogeny}
+\label{sec:ch4:res:landscape}
+%..............................................................................
+
+Orthologous single-copy groups (OSCG) inference across 84 \plas\ genomes
+recovered a genus-wide reference dataset, while clade-restricted
+analyses substantially increased both ortholog yield and locus length
+per dataset (\cref{tab:ch4:oscg}). Gene-tree discordance was
+heterogeneously distributed across the phylogeny: mean normalized
+Robinson--Foulds (nRF) distances between gene trees and the
+inferred species tree spanned more than an order of magnitude,
+from near-complete concordance in the \spn{ovale}--\spn{malariae}
+clade to pervasive conflict in the \spn{vivax} clade
+(\cref{tab:ch4:oscg}; \cref{fig:ch4:densitree}). Gene- and
+site-concordance factors (gCF, sCF) mapped onto species-tree
+branches recovered the same pattern, dropping at
+internal branches within the \spn{vivax} clade and along the
+\textit{Vinckeia} backbone while remaining high elsewhere
+\parencite{minh2020iqtree,lanfear2024meaning}.
+
+\begin{table}[htpb]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.15}
+
+\resizebox{0.95\columnwidth}{!}{%
+\begin{tabular}{@{} l c c c l @{}}
+\toprule
+\rowcolor{HeaderBlue}
+\textbf{\color{white}Dataset} &
+\textbf{\color{white}OSCGs (n)} &
+\textbf{\color{white}Mean length (bp)} &
+\textbf{\color{white}Mean nRF} &
+\textbf{\color{white}Discordance pattern} \\ \midrule
+
+\rowcolor{TotalGreen}
+\textbf{Genus-wide (84 genomes)}  & \textbf{501}   & \textbf{$\sim$804}   & \textbf{0.58}                              & \textbf{full taxon set} \\
+
+\rowcolor{RowOdd}
+\spn{ovale}--\spn{malariae} clade & 2{,}899        & $\sim$1{,}719        & 0.02                                       & near-complete concordance \\
+
+\rowcolor{RowEven}
+\textit{Vinckeia}                 & 3{,}501        & $\sim$1{,}635        & 0.28                                       & localized to \textit{vinckei} backbone \\
+
+\rowcolor{RowOdd}
+\textit{\pfcl}                    & 3{,}857        & $\sim$1{,}929        & 0.12                                       & moderate, broadly distributed \\
+
+\rowcolor{RowEven}
+\spn{vivax} clade                 & 2{,}290        & $\sim$1{,}173        & 0.44                                       & pervasive across internal branches \\
+\bottomrule
+\end{tabular}%
+}
+\caption[Single-copy ortholog yield and gene-tree discordance across the four major \plas\ clades]{%
+    \textbf{Single-copy ortholog yield and gene-tree discordance across the four major \plas\ clades.}
+    Number of single-copy orthogroups (OSCGs), mean alignment length, and
+    mean normalized Robinson--Foulds (nRF) distance between
+    maximum-likelihood gene trees and the corresponding species tree,
+    summarized for the full taxon set and for each clade-restricted
+    analysis.}
+\label{tab:ch4:oscg}
+\end{table}
+A K-means classification of internal nodes in gCF--sCF space
+(\cref{fig:ch4:densitree}, inset) further partitioned the genus
+into four diagnostic regimes: resolved-support nodes (high gCF and
+sCF), moderate-support nodes, a radiation/ILS/hybridization cluster
+(low gCF with low-to-moderate sCF), and a short-branch/high-ILS
+cluster characteristic of population-level sampling. A small set of
+nodes fell in a noise zone (sCF~$<$~25\%) corresponding to clonal
+samples or near-identical sequences. This local structure motivates the clade-specific
+analyses presented in
+\cref{sec:ch4:res:vivax,sec:ch4:res:laverania,sec:ch4:res:ovamal,sec:ch4:res:vinckeia},
+in which each discordance regime is interpreted as the genomic imprint
+of a distinct speciation mode.
+
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth]{../figures/ch04/fig4-1.png}
+    % FLAG: Keep the LoF title below; make the bold caption title match it exactly.
+    \caption[Gene-tree discordance landscape across \plas]{%
+    \textbf{Gene-tree discordance landscape across \plas.}
+    Genome-scale species tree (black backbone) inferred from 501
+    nuclear single-copy orthogroups across 84 genomes, with
+    maximum-likelihood gene trees as DensiTree graph. The inset scatterplot maps
+    internal nodes onto gene-concordance factor (gCF) and
+    site-concordance factor (sCF) space; K-means clustering identifies multiple levels of phylogenetic discordance.}
+  \label{fig:ch4:densitree}
+\end{figure}
+
+%..............................................................................
+\subsection{Species-Tree Inference and Formal Delimitation}
+\label{sec:ch4:res:sptree}
+%..............................................................................
+
+Species-tree inference with ASTRAL-III and concatenation-based
+reconstruction (IQ-TREE2, best-fit model per partition) recovered consistent
+major-clade topologies (\cref{fig:ch4:densitree}). Disagreement
+between the two methods was confined to internal branches with low
+concordance factors, consistent with the expectation that
+concatenation can be misled where coalescent variance is high
+\parencite{kubatko2007inconsistency,liu2009estimating}. Formal
+multilocus species delimitation under the MSC with BPP
+(\cref{fig:ch4:bpp}) supported the majority of species hypotheses
+implied by current taxonomy. Posterior mean migration estimates
+under MSC-with-migration models were near zero across all tested
+species pairs, indicating that observed gene-tree conflict cannot be
+attributed to sustained gene flow under the fitted models.
+
+Posterior estimates of $\theta$, $\tau$, and the derived gdi differed
+systematically across the four major clades (\cref{fig:ch4:bpp}a--d),
+and a joint A00 analysis on the genus-wide tree recovered shifts
+in the placement and value of the maximum $\theta$ estimate,
+together with collapses of recently diverged sister pairs, such as the \spn{malariae}\,+\,\spn{brasilianum}\,+\,\spn{malariae}-like
+lineages, illustrating how heterogeneity among-clade propagates into joint inference (\cref{fig:ch4:bpp}e). These
+clade-specific contrasts---together with cophylogenetic, polytomy,
+and network analyses---point toward distinct speciation regimes.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{../figures/ch04/fig4-2.jpg}
+    % FLAG: Keep the LoF title below; make the bold caption title match it exactly.
+    \caption[Coalescent-based species delimitation across \plas\ clades]{%
+    \textbf{Coalescent-based species delimitation across \plas\ clades.} 
+    \textbf{(a)} \spn{vivax} clade,
+    \textbf{(b)} \spn{ovale}--\spn{malariae} clade,
+    \textbf{(c)} \textit{Vinckeia}, and
+    \textbf{(d)} \textit{\pfcl}; \textbf{(e)} 
+    Genus-wide tree. Branch lengths represent posterior mean divergence
+    times ($\tau$; substitutions per site; tree scale shown per
+    panel), and green horizontal bars mark the 95\% highest posterior
+    density (HPD) intervals at internal nodes. Branch colors map the
+    posterior mean population-size parameter ($\theta$; per-panel
+    scale). Tip symbols summarize gdi-based interpretations.}
+  \label{fig:ch4:bpp}
+\end{figure}
+
+%..............................................................................
+\subsection{Reticulate Evolution in the
+\spfull{vivax} Clade}
+\label{sec:ch4:res:vivax}
+%..............................................................................
+
+The \spn{vivax} clade displayed the most discordant gene-tree
+landscape across the genus (\cref{fig:ch4:densitree}), with gCF and
+sCF dropping below 0.5 at multiple internal branches. Under BPP,
+the clade combined an elevated ancestral $\theta$
+($\theta_{\max} = 3.79$, the highest across the genus) with poor
+temporal resolution: HPD intervals on basal $\tau$ estimates
+remained wide despite well-mixed posteriors (ESS~$>$~200). The gdi
+placed the \spn{cynomolgi}~M--\spn{cynomolgi}~B split in the
+ambiguous range ($\sim$0.56), recovered the two \spn{vivax}-like
+lineages as a single species consistent with population structure,
+and showed an \textit{awkward} solution for the \spn{vivax}--\spn{simium}
+pair driven by strongly imbalanced $\theta$ values
+(\cref{fig:ch4:bpp}a).
+
+Rapid radiation and quartet-frequency polytomy tests failed to reject equal quartet
+frequencies at multiple internal branches within this clade
+(\cref{fig:ch4:network}a--b; $\chi^2$~=~2.31, $p$~=~0.31)
+\parencite{sayyari2018polytomy}. Phylogenetic-network inference
+recovered two congruent reticulation events congruently under
+maximum-likelihood (PhyloNet; LogL~=~$-476.84$) and Bayesian
+(BEAST2 SpeciesNetwork; PP~=~0.7938) frameworks
+(\cref{fig:ch4:network}c--d), localized to the same internal
+branches flagged by the polytomy test and to loci with elevated
+nRF distances. Posterior mean migration was near zero in
+MSC-with-migration models, ruling out sustained gene flow.
+
+This combination, pervasive ILS, polytomy-compatible nodes,
+episodic reticulation without sustained migration, and short
+internal branches, is an expected genomic imprint of an
+\textit{adaptive radiation} accompanied by \textit{reticulate evolution}
+\parencite{schluter2000ecology,givnish2015adaptive,
+lamichhaney2018rapid,mallet2007hybrid}. Under this regime,
+ecological opportunity drives lineage formation faster than
+coalescent sorting can resolve gene trees, while episodic
+introgression among incipient lineages introduces additional
+conflict beyond that of ILS alone. 
+
+The biogeographic and ecological context
+of the \spn{vivax} clade, as well as their phenotypic diversity throughout their life cycle, are consistent with this interpretation: a
+Southeast Asian macaque radiation in which closely related parasite
+lineages encountered overlapping host species and vectors,
+generating opportunities for both rapid diversification and
+post-divergence gene exchange
+\parencite{tan2023phylogenomics,sharp2024origin,daron2021vivax}. The
+\spn{vivax}--\spn{simium} pair illustrates a practical edge case: a
+recent host switch from human-associated \spn{vivax} into New World
+primates produces strongly imbalanced $\theta$ values that
+complicate gdi-based decisions, even when the lineages themselves
+are biologically distinguishable
+\parencite{tazi2011unresolved,de2021plasmodium}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{../figures/ch04/fig4-3.jpg}
+    \caption[Speciation modes inferred from the phylogenomic anomaly zone]{%
+    \textbf{Speciation modes inferred from the phylogenomic anomaly
+    zone.} \textbf{(a)} Rapid radiation tests across the
+    four major clades. Bar height shows the count of loci supporting
+    each of the three alternative quartet resolutions (0--1, 0--2,
+    1--2) around focal internodes; chi-squared statistics and
+    $p$-values report the test against the null of equal frequencies
+    (a near-zero internal branch).
+    \textbf{(b)} Quartet-frequency polytomy tests across Southeast Asian \spn{vivax}-clade species; bootstrap support (above
+    branches) and local posterior probabilities (below) are reported
+    per node. 
+    \textbf{(c)} Maximum-likelihood species network for the same
+    Southeast Asian subset inferred with PhyloNet and,
+    \textbf{(d)} Bayesian species-network inference in BEAST2
+   recovering a congruent
+    two-reticulation topology with reticulations placed at deep
+    internal branches. Scale bars indicate substitutions per
+    site. Together, (a--d) support a regime of rapid
+    diversification with episodic, ancestral reticulation rather
+    than sustained gene flow.}
+  \label{fig:ch4:network}
+\end{figure}
+
+%..............................................................................
+\subsection{Protracted Speciation and Cophylogeny in
+\textit{\pfcl}}
+\label{sec:ch4:res:laverania}
+%..............................................................................
+
+The subgenus \textit{Laverania}, which includes \textit{P. falciparum}, showed a clearly contrasting pattern from the \spn{vivax} clade radiation.
+Topological concordance among gene trees was moderate to high
+(\cref{fig:ch4:densitree}), and BPP recovered
+consistently high gdi values ($>$\,0.7) across recognized species,
+including separation of the two \spn{gaboni} genomes
+(\cref{fig:ch4:bpp}d)---a pattern that may reflect undersampled,
+closely related lineages within the \spn{gaboni} complex previously
+proposed from limited mitochondrial data
+\parencite{krief2010diversity}. Event-based cophylogenetic
+reconciliation with Jane4 (\cref{fig:ch4:jane}a) recovered a
+single minimum-cost solution dominated by host-switching events
+(2 cospeciation, 2 duplication, 3 duplication-with-host-switch, 5
+losses, 2 failure-to-diverge; total cost~=~15) across the African-ape
+host phylogeny, including a signature compatible with a human-to-gorilla switch in opposition to the proposed gorilla-to-human origin of \spn{falciparum}
+\parencite{liu2010origin,sharp2020ape}.
+
+These signatures point to protracted speciation with
+host-switching diversification as the dominant mode in \textit{Laverania}, with
+reproductive isolation accumulating gradually across deep timescales
+rather than through rapid bursts \parencite{rosindell2010protracted,
+etienne2012prolonging}. The cophylogenetic pattern
+indicates that long-term codivergence with hominid hosts is
+\emph{not} the primary diversification process; episodic host shifts
+among African apes instead appear to initiate and
+consolidate new lineages \parencite{otto2018genomes,
+plenderleith2019ancient,de2013cospeciation}. Absolute timing
+in \textit{Laverania} remains sensitive to calibration choices, and short-term
+mutation-rate extrapolation from \spn{falciparum} can bias deep
+splits toward systematically younger ages
+\parencite{ho2005time,cepeda2024gonderi,otto2018genomes}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/ch04/fig4-4.jpg}
+    % FLAG: Keep the LoF title below; make the bold caption title match it exactly.
+    \caption[Event-based cophylogenetic reconciliation between
+    primate \plas\ parasites and their mammalian hosts.]{%
+    \textbf{Event-based cophylogenetic reconciliation between
+    primate \plas\ parasites and their mammalian hosts.}
+    Jane4 reconciliations host trees are shown in
+    black and parasite trees mapped onto hosts in blue.
+    Numbers at parasite-tree nodes indicate bootstrap support.
+    \textbf{(a)} The \textit{Laverania} reconciliation yields a single
+    minimum-cost solution dominated by host-switch events rather
+    than codivergence (total cost~=~15), including the
+    gorilla-to-human signature consistent with the origin of
+    \spn{falciparum}.
+    \textbf{(b)} The \spn{malariae} complex shows
+    \spn{brasilianum} nested within or extremely close to
+    \spn{malariae} diversity (total cost~=~4), compatible with
+    conspecificity or a very recent host transition into Neotropical
+    primates; lower bootstrap support at deeper nodes warrants
+    cautious interpretation of ancestral host associations.}
+  \label{fig:ch4:jane}
+\end{figure}
+
+%..............................................................................
+\subsection{Cryptic Species in the \textit{P. ovale}--\textit{P. malariae} Clade}
+\label{sec:ch4:res:ovamal}
+%..............................................................................
+
+The \spn{ovale}--\spn{malariae} clade behaved as a delimitation
+``easy case'' at the genome scale: gene-tree concordance was
+near-complete (\cref{fig:ch4:densitree}; \cref{tab:ch4:oscg}),
+and BPP recovered a gdi~$\approx$~0.99 for the
+\spn{ovale}~curtisi--\spn{ovale}~wallikeri split
+(\cref{fig:ch4:bpp}b), formally supporting the recognized species
+pair \parencite{oguike2011ovale}. These two lineages co-occur
+in sympatry across Africa yet remain reproductively isolated,
+providing one of the most clearly documented cases of
+cryptic speciation in the genus
+\parencite{sutherland2010ovale,fuehrer2014recent}.
+
+The \spn{malariae} complex illustrates a different mode within the
+same clade. Cophylogenetic reconciliation (\cref{fig:ch4:jane}b)
+places \spn{brasilianum}---historically described as a New
+World--primate parasite---within or extremely close to
+\spn{malariae} diversity, consistent with conspecificity or a very
+recent host transition from human-associated \spn{malariae} into
+Neotropical primates \parencite{lalremruata2015brasilianum,
+bajic2022first}. Chimpanzee-derived \spn{malariae}-like lineages
+additionally show ambiguous placements compatible with previously
+reported, genetically distinct quartan lineages in African apes
+\parencite{rutledge2017plasmodium,plenderleith2022zoonotic}. 
+
+These
+patterns indicate that recent host shifts are an active
+speciation mechanism in this clade, generating lineage formation on
+timescales short enough that genome-scale concordance has not yet
+eroded but long enough to support reproductive isolation in some
+pairs. The maintenance or collapse of host-defined names such as
+\spn{brasilianum} is therefore a direct consequence of how recent
+host transitions are translated into species hypotheses, with direct
+implications for inferred host range and zoonotic reservoir.
+
+%..............................................................................
+\subsection{Rapid Divergence and Incomplete Lineage Sorting in
+\textit{Vinckeia}}
+\label{sec:ch4:res:vinckeia}
+%..............................................................................
+
+The subgenus \textit{Vinckeia} displayed an intermediate gene-tree discordance
+pattern (\cref{fig:ch4:densitree}), with conflict
+concentrated within the \textit{vinckei} species complex rather than
+distributed across the clade. BPP recovered elevated ancestral
+$\theta$ for rodent lineages and gdi values $>$\,0.7 across
+\textit{vinckei} lineages, supporting independently evolving units
+(\cref{fig:ch4:bpp}c). Critically, the quartet-frequency polytomy
+test \emph{rejected} equal frequencies along these internal branches
+(\cref{fig:ch4:network}a; \cref{fig:ch4:ils}): in contrast to the
+\spn{vivax} clade, internal branches in \textit{Vinckeia} retain a
+resolved bifurcating signal even where gene-tree conflict is high.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{../figures/ch04/fig4-5.jpg}
+    \caption[Quartet-frequency support across the \textit{Vinckeia} phylogeny]{%
+    \textbf{Quartet-frequency support across the \textit{Vinckeia}
+    phylogeny.} Maximum-likelihood species tree of the \textit{Vinckei}
+    subclade (\textit{vinckei} strains, \spn{chabaudi} complex,
+    \spn{yoelii} lineages, and \spn{berghei} as the outgroup), with bootstrap
+    values (above branches) and local posterior probabilities (below)
+    reported at internal nodes. Pie charts at each internal node show
+    the relative frequencies of the three alternative quartet
+    resolutions across the OSCG dataset; balanced segments indicate
+    gene-tree conflict around that branch, while strongly skewed pies
+    signal a resolved bifurcation.}
+  \label{fig:ch4:ils}
+\end{figure}
+
+
+This combination distinguishes \textit{Vinckeia} from both
+adaptive-radiation and protracted-speciation regimes:
+rapid divergence with incomplete lineage sorting under
+elevated ancestral effective population size, rather than
+near-simultaneous splits or extended host-switching dynamics
+\parencite{pamilo1988relationships,degnan2009gene}. Deep coalescent
+histories preserve ancestral polymorphism across recent splits, and
+multilocus and genome-scale studies indicate that African
+rodent--associated diversity remains undersampled---additional
+lineages are likely to be uncovered with systematic field surveys
+\parencite{ramiro2012molecular,ramaprasad2021plasmodium,werb2024new}.
+Two public SRA datasets labeled as \textit{vinckei} sp.
+clustered with the \spn{chabaudi} complex, plausibly reflecting
+mislabeling, mixed infections, or laboratory-history complications
+well documented in rodent-malaria genomics
+\parencite{otto2014comprehensive}, and underscoring the importance
+of careful curation of public genomic resources for clades whose
+taxonomy remains under active revision.
+
+
+
+%..............................................................................
+\subsection{Molecular-Barcode Benchmarking}
+\label{sec:ch4:res:markers}
+%..............................................................................
+
+Concordance with the genome-scale BPP reference was shaped by two
+factors: analysis scope (clade-specific vs.\ genus-wide) and marker
+type (\cref{fig:ch4:mitomarkers}; \cref{tab:ch4:limes}).
+Clade-specific analyses outperformed genus-wide runs across all
+methods and markers. Among nuclear datasets, ASAP applied within
+individual clades achieved the highest concordance, and current NCBI
+taxonomy ranked second, outperforming all mPTP approaches
+(\cref{tab:ch4:limes}). Shifting to genus-wide analyses reduced
+concordance for both ASAP and mPTP, reflecting rate and demographic
+heterogeneity across the genus that genus-wide models cannot
+accommodate.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1}
+
+\begin{tabular}{@{} l c c @{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{vs.\ BPP (clade-specific)}} \\
+\cmidrule(l){2-3}
+\textbf{Method and dataset} & \textbf{MR} & \textbf{$C_{tax}$} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Nuclear markers}} \\[1pt]
+\quad ASAP, clade-specific   & 0.79 & 0.86 \\
+\quad Taxonomy (NCBI)        & 0.68 & 0.73 \\
+\quad mPTP, clade-specific   & 0.52 & 0.59 \\
+\quad ASAP, genus-wide       & 0.50 & 0.54 \\
+\quad mPTP, genus-wide       & 0.34 & 0.46 \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textit{Mitochondrial markers (genus-wide only)$^{\dagger}$}} \\[1pt]
+\quad mtG ($\sim$6\,kb) ASAP  & 0.49 & 0.33 \\
+\quad mtG-3\,kb ASAP          & 0.38 & 0.28 \\
+\quad mtG-3\,kb mPTP          & 0.38 & 0.26 \\
+\quad mtG-470\,bp ASAP        & 0.35 & 0.26 \\
+\quad mtG-470\,bp mPTP        & 0.33 & 0.21 \\
+\quad mtG ($\sim$6\,kb) mPTP  & 0.28 & 0.19 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{0.88\textwidth}
+\footnotesize $^{\dagger}$Taxon sampling within individual clades was
+insufficient for clade-specific mitochondrial analyses.
+\end{minipage}
+
+\caption[Concordance of reduced-marker and taxonomic partitions
+    against the genome-scale BPP reference]{%
+    \textbf{Concordance of reduced-marker and taxonomic partitions
+    against the genome-scale BPP reference} ($n = 36$ OTUs).
+    Match Ratio (MR) and the taxonomic-congruence index ($C_{tax}$)
+    are reported for each method and dataset.}
+\label{tab:ch4:limes}
+\end{table}
+
+Mitochondrial datasets were evaluated at the genus-wide level only,
+as taxon sampling within many clades was insufficient for clade-specific
+analyses. Performance was lower than that for genomic-level nuclear markers at the same
+scope and declined with alignment length (\cref{tab:ch4:limes}).
+The complete mitochondrial genome under ASAP showed partial cluster
+overlap with the BPP reference, but the $C_{tax}$ index indicates
+that species composition within those clusters was largely inaccurate.
+ASAP outperformed mPTP across all marker lengths.
+
+The 470\,bp barcode produced the most severe over-lumping: within the
+\spn{vivax} clade, \textit{P.~inui}, \textit{P.~cynomolgi},
+\textit{P.~fragile}, and \textit{P.~vivax}-like sequences collapsed
+into a single cluster indistinguishable from \textit{P.~vivax};
+within Vinckeia, \textit{P.~berghei}, \textit{P.~chabaudi}, and
+\textit{P.~yoelii} were assigned to a single \textit{P.~vinckei}
+partition. Both failure modes track the short internodes and large
+ancestral effective population sizes documented for these clades in
+\cref{sec:ch4:res:vivax,sec:ch4:res:vinckeia}.
+
+To further assess the phylogenetic signal retained by mitochondrial
+markers, each dataset was compared topologically against the Species
+Tree using normalized Robinson--Foulds distance, SPR distance, and
+quartet divergence (\cref{fig:ch4:mitomarkers}). The complete
+$\sim$6\,kb genome showed the highest topological concordance,
+preserving the major clade groupings but rendering the \spn{vivax}
+clade non-monophyletic, with \textit{P.~fragile},
+\textit{P.~knowlesi}, and \textit{P.~coatneyi} displaced from their
+reference positions. The 3\,kb fragment additionally misplaced the
+\spn{ovale} lineages as basal to all primate-infecting clades and
+recovered a paraphyletic \textit{Laverania} relative to the \spn{vivax} clade,
+indicating that phylogenetic signal for internode resolution decays
+rapidly below the full mitochondrial length. The 470\,bp barcode
+showed the highest topological incongruence across all three metrics,
+failing to recover \textit{Laverania}, \textit{Vinckeia}, and the \spn{vivax} clade as
+monophyletic and losing the clade-level structure that underpins
+species-level inference in the genus.
+
+
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1\textwidth]{../figures/ch04/fig4-6.jpg}
+  % FLAG: Keep the LoF title below; make the bold caption title match it exactly.
+  \caption[Topological erosion of mitochondrial markers relative to
+    the Species Tree]{%
+    \textbf{Topological erosion of mitochondrial markers relative to
+    the Species Tree.} Maximum-likelihood trees inferred from the
+    complete $\sim$6\,kb mitochondrial genome, a 3\,kb fragment, and
+    a 470\,bp barcode are compared against the Species Tree using
+    normalized Robinson--Foulds distance, SPR distance, and quartet
+    divergence. Resolution of mtDNA degrades with decreasing alignment length, with the
+    470\,bp barcode collapsing multiple lineages within the
+    \spn{vivax} and \textit{Vinckeia} clades.}
+  \label{fig:ch4:mitomarkers}
+\end{figure}
+
+%------------------------------------------------------------------------------
+\section{Discussion and Conclusions}
+\label{sec:ch4:discussion}
+%------------------------------------------------------------------------------
+
+The four major primate and rodent \plas\ clades examined here do not share a common
+speciation regime. Adaptive radiation with episodic reticulation in
+the \spn{vivax} clade, host-switching--driven protracted divergence in
+\textit{\pfcl}, cryptic speciation with recent host transitions in
+the \spn{ovale}--\spn{malariae} clade, and ILS-dominated rapid
+divergence in \textit{Vinckeia} each produce distinct genomic
+signatures---gene-tree discordance, gdi distributions, polytomy
+signals, and network topology---that are recoverable from
+genome-scale data but not from single markers. This cross-clade
+variation tracks known differences in host range, vector ecology,
+effective population size, and biogeographic context
+\parencite{coyne2004speciation,huyse2005speciation,brooks2002nature},
+establishing that speciation mode in \plas\ is the result of a clade-specific evolutionary history rather than an overall pattern in the genus.
+
+These differences have direct consequences for species delimitation.
+Concordance with genome-scale BPP partitions depends on two
+compounding factors: analysis scope and marker type. Clade-specific
+nuclear ASAP approaches BPP-level performance, whereas genus-wide
+models---regardless of method---lose resolution by averaging over
+heterogeneous substitution rates and demographic histories that do
+not fit any single clade well. Mitochondrial markers degrade monotonically
+with decreasing alignment length, and the 470\,bp barcode fails to recover
+monophyly for \textit{Laverania}, \textit{Vinckeia}, and the
+\spn{vivax} clade simultaneously. Notably, NCBI taxonomy ranked
+above all mPTP approaches, indicating that the current taxonomy is
+better aligned with genome-scale structure than genus-wide
+probabilistic models applied to reduced markers. Reliable delimitation,
+therefore, requires clade-aware, multilocus strategies with complete
+mitochondrial genomes used primarily for broad surveillance, and proposing species hypotheses to be tested with genome-scale or multilocus approaches, together with other types of biological data.
+
+The epidemiological consequences of these choices are illustrated by two
+pairs of species. In the \spn{malariae} complex, \spn{brasilianum}
+falls within \spn{malariae} diversity at the genome scale, so
+whether it is treated as a distinct species or a host-associated lineage of
+\spn{malariae} directly determines inferred zoonotic reservoir
+status in Neotropical primates
+\parencite{lalremruata2015brasilianum,bajic2022first}. In the
+\spn{vivax} clade, the \spn{vivax}--\spn{simium} pair produces a
+strongly imbalanced $\theta$ values that destabilize gdi-based
+decisions under genus-wide models but resolve under clade-specific
+analysis \parencite{tazi2011unresolved,de2021plasmodium}. Delimitation
+criteria, therefore, do not merely describe diversity---they generate
+consequential statements about host specificity and zoonotic risk
+that depend on which framework is applied.
+
+Whether a single genus-wide set of rules can delimit \plas\ species has a
+biological answer: no. Evolutionary history determines which speciation modes
+occur in each clade, and speciation mode determines which
+delimitation criteria are appropriate, so any genus-wide shortcut
+abstracts away precisely the variation that matters. The
+within-species genomic dynamics examined in \cref{ch:future} extend
+this argument to the subspecies scale within the \textit{P. cynomolgi} species complex.
+
+\clearpage

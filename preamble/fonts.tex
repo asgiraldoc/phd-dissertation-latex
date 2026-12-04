@@ -1,0 +1,38 @@
+% preamble/fonts.tex
+% Font setup that works under XeLaTeX, LuaLaTeX, and pdfLaTeX.
+% Handbook requires a legible, embedded-font typeface equivalent in scale to
+% 12pt Times New Roman or 10pt Arial; italic, script, or ornamental body
+% fonts are NOT allowed. Italic may be used for non-English words (e.g.,
+% Plasmodium, P. vivax) and quotations.
+
+\usepackage{iftex}
+
+\newif\ifPrismNeedsAmsSymbols
+\PrismNeedsAmsSymbolsfalse
+
+\ifPDFTeX
+  % ---- pdfLaTeX fallback ----
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{newtxtext,newtxmath}   % Times-like text + math
+  \usepackage{microtype}
+\else
+  % ---- XeLaTeX / LuaLaTeX (recommended) ----
+  \usepackage{fontspec}
+  % "TeX Gyre Termes" is an open, Temple-legible Times clone. These three
+  % families ship with every modern TeX distribution (including Overleaf).
+  \setmainfont{TeX Gyre Termes}
+  \setsansfont{TeX Gyre Heros}[Scale=MatchLowercase]
+  \setmonofont{TeX Gyre Cursor}[Scale=MatchLowercase]
+  % Unicode math with a matching font (TeX Gyre Termes Math). If the math font
+  % is missing in a given installation, comment out the two lines below and
+  % the default Latin Modern Math will be used.
+  \IfFontExistsTF{TeX Gyre Termes Math}{%
+    \usepackage{unicode-math}
+    \setmathfont{TeX Gyre Termes Math}%
+  }{%
+    % Fallback: use amsmath/amssymb without unicode-math
+    \PrismNeedsAmsSymbolstrue
+  }
+  \usepackage{microtype}
+\fi

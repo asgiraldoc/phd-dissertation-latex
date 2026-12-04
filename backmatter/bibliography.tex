@@ -1,0 +1,11 @@
+% backmatter/bibliography.tex
+% Centralized bibliography, rendered in APA 7 by biblatex-apa.
+% Handbook: single-space within entries, double-space between entries; hanging
+% indent of 0.5 in. These are set in preamble/bibliography.tex.
+
+\phantomsection
+\addcontentsline{toc}{chapter}{BIBLIOGRAPHY}
+\newrefcontext[sorting=nyt]
+\begin{singlespace}                                        % <-- AGREGAR
+\printbibliography[sorting=nyt, title={BIBLIOGRAPHY}]
+\end{singlespace}   

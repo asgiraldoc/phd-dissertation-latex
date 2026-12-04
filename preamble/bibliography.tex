@@ -1,0 +1,26 @@
+% preamble/bibliography.tex
+% Bibliography: biblatex with APA 7 style (biblatex-apa).
+% Requires the `biber` backend. In Overleaf set the compiler menu or project
+% settings so that biber (not bibtex) is invoked.
+
+\usepackage[
+  backend=biber,
+  style=apa,              % APA 7 author-date
+  sortcites=true,
+  sorting=ynt,            % APA: name, year, title
+  uniquename=false,
+  uniquelist=false,
+  natbib=true             % expose \citet, \citep, \citeauthor shortcuts
+]{biblatex}
+
+% APA biblatex options are set inside biblatex-apa; a couple of tweaks:
+\DeclareLanguageMapping{english}{english-apa}
+
+% Compact the spacing of the reference list (Handbook: single-space within
+% entries, double-space between entries).
+%\setlength{\bibitemsep}{1.0\baselineskip}
+\setlength{\bibitemsep}{0.5\baselineskip}
+\setlength{\bibhang}{0.5in}
+
+% Optional: prevent URLs from overflowing the right margin in references.
+\usepackage{xurl}
