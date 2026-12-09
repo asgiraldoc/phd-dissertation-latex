@@ -1,7 +1,7 @@
 # Temple University Dissertation — LaTeX project
 
 **Author**: Axl S. Giraldo Cepeda
-**Program**: PhD in Bioinformatics, Institute of Genomics and Evolutionary Medicine (iGEM), Temple University
+**Program**: PhD in Biology, Institute of Genomics and Evolutionary Medicine (iGEM), Temple University
 **Committee**: see `metadata.tex`
 
 ## Engine & compilation
